@@ -10,6 +10,15 @@
     <loc>https://linje.systems/docs/</loc>
   </url>
   <url>
+    <loc>https://linje.systems/guides/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/guides/receive-email-nodejs/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/guides/reply-to-email-object/</loc>
+  </url>
+  <url>
     <loc>https://linje.systems/transactional-email-api/</loc>
   </url>
   <url>

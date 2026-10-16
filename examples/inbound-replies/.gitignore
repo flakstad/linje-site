@@ -1,0 +1,5 @@
+*.sqlite*
+*.bin
+.env
+route.json
+inbox.json

@@ -16,6 +16,46 @@ python3 -m http.server 8787
 # open http://localhost:8787
 ```
 
+## Practical guides and runnable example
+
+The public `/guides/` hub links two implementation articles:
+
+- `/guides/receive-email-nodejs/` — inbound email and attachments to a verified, durable receiver
+- `/guides/reply-to-email-object/` — use the same receiver for object-correlated replies
+
+Both use `examples/inbound-replies/`, a dependency-free Node.js 24 example with SQLite storage,
+a signed local simulator, and HTTP/download tests. The JavaScript runtime is intentional for
+these Node.js integration tutorials. Run it from a private directory; see the example README.
+
+After changing the example, rebuild its deterministic public download and run the site checks:
+
+```sh
+python3 scripts/package-example.py
+python3 scripts/package-example.py --check
+node --test examples/inbound-replies/example.test.mjs
+node scripts/check-guides.mjs
+node scripts/check-footers.mjs
+```
+
+The guides embed the receiver's actual signature and transaction functions. Keep those excerpts
+in sync with `server.mjs`; `check-guides.mjs` verifies them. All three guide pages are in the sitemap
+and reuse the existing analytics/attribution script with distinct `data-surface` values.
+
+For a full local integration check against a Linje source checkout:
+
+```sh
+python3 scripts/verify-guides-integration.py --linje-source /path/to/linje
+```
+
+This requires Clojure, Node.js 24, curl, unzip, and a free port 3000. It downloads the example from
+a temporary preview, extracts and runs the commands from the rendered guides, and starts a real
+Linje HTTP API with an isolated database and outbound sending disabled. It verifies MIME parsing,
+Linje-generated webhook signatures, byte-for-byte attachment downloads, reply-route metadata,
+replay after receiver restart, second replies, and route deactivation. Only hostnames, test
+credentials, and documented placeholders are substituted; the downloader's API origin is mapped
+to the local engine. Temporary servers and storage are cleaned up automatically. This check does
+not cover public DNS, TLS, SMTP transport, or delivery through an external outbound provider.
+
 ## Configuration
 
 `site-config.js` is safe to load when analytics are not configured. Local previews remain a no-op
