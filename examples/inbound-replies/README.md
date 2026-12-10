@@ -1,21 +1,22 @@
-# Inbound email and object replies in Node.js
+# Innkommende e-post og svarruting i Node.js
 
-Companion to the two Linje guides:
+Eksemplet hører til to Linje-guider:
 
-- https://linje.systems/guides/receive-email-nodejs/
-- https://linje.systems/guides/reply-to-email-object/
+- [Motta e-post og vedlegg i Node.js](https://linje.systems/guides/receive-email-nodejs/)
+- [Knytt e-postsvar til riktig ordre](https://linje.systems/guides/reply-to-email-object/)
 
-Requires Node.js 24.x. No npm dependencies. The built-in `node:sqlite` API may print an experimental
-warning on this Node release. All commands below run from this directory.
+Du trenger Node.js 24.x. Eksemplet har ingen npm-avhengigheter. Den innebygde
+modulen `node:sqlite` kan vise en advarsel om at API-et er eksperimentelt.
+Kjør alle kommandoene fra denne mappen.
 
-## Run locally
+## Kjør lokalt
 
 ```sh
 node setup.mjs
 DEMO_FAIL_FIRST=1 node --env-file=.env server.mjs
 ```
 
-In another terminal:
+Kjør i en ny terminal:
 
 ```sh
 node --env-file=.env simulate.mjs
@@ -23,55 +24,67 @@ node inspect.mjs
 node --test example.test.mjs
 ```
 
-The simulator sends one synthetic, signed event three times. With `DEMO_FAIL_FIRST=1`, the receiver
-responds `503`, then `200 stored`, then `200 duplicate`. SQLite holds one event and one pending
-reply on the seeded demonstration order `order_82921`. Rerunning the simulator creates a NEW event
-and therefore another row. Restart the receiver without `DEMO_FAIL_FIRST` for real delivery.
+Simulatoren sender én signert testhendelse tre ganger. Med `DEMO_FAIL_FIRST=1`
+svarer mottaket først `503`, deretter `200 stored` og `200 duplicate`. SQLite
+lagrer én hendelse og ett ordresvar til behandling på demonstrasjonsordren
+`order_82921`. Kjører du simulatoren igjen, oppretter den en ny hendelse og
+dermed en ny rad. Start mottaket på nytt uten `DEMO_FAIL_FIRST` for ekte
+levering.
 
-The attachment in the local fixture is metadata only and has no downloadable live bytes.
-For a real email, provision a Linje inbox, put its generated ID in `.env`, activate its public HTTPS
-webhook, and send an email with a small attachment. Follow the first guide for exact API calls.
-The server binds to loopback; put a tunnel or HTTPS reverse proxy in front of it.
+Vedlegget i testhendelsen inneholder bare metadata. For å motta en ekte fil,
+opprett en Linje-innboks, legg den genererte ID-en i `.env`, aktiver en offentlig
+HTTPS-webhook for innboksen og send en e-post med et lite vedlegg. Den første
+guiden viser API-kallene. Serveren lytter på en lokal adresse. Sett en tunnel
+eller HTTPS-proxy foran den.
 
-Inspect the received IDs, then download a real attachment:
+Finn meldings- og vedleggs-ID-en i inspeksjonsutskriften, og last ned vedlegget:
 
 ```sh
 export LINJE_PROJECT_TOKEN='your-project-token'
 node download.mjs INBOUND_ID ATTACHMENT_ID ./attachment.bin
 ```
 
-This uses the authenticated project API rather than an expiring signed URL. It only accepts an
-attachment ID from a locally verified, stored event, never follows redirects, refuses to overwrite
-a file, and caps the download at 10 MiB. The webhook body limit is 4 MiB. Adjust those limits to
-match your application's attachment policy and Linje's actual payload size.
+Skriptet bruker prosjektets autentiserte API-endepunkt. Det tar bare imot
+vedleggs-ID-er fra lokalt verifiserte og lagrede hendelser, avviser
+omdirigeringer og eksisterende målfiler og begrenser nedlastingen til 10 MiB.
+Mottaket støtter webhook-forespørsler opptil 4 MiB. Tilpass grensene til
+vedleggsreglene i appen og størrelsen på hendelsene fra Linje.
 
-## Storage and application behavior
+## Lagring og behandling
 
-The receiver verifies HMAC over timestamp + `.` + raw body, checks a five-minute clock window in
-both directions, and expects `linje.inbound-email.v1` for the configured inbox. Keep the clock
-synchronized. A transaction stores the inbound event and its pending order reply together before
-HTTP 200. Dedupe uses `inbound-id`, which survives retries, replay, and process restarts.
+Mottaket verifiserer HMAC over tidsstempel + `.` + de opprinnelige
+forespørselsbytene. Det godtar tidsstempler innenfor fem minutter i begge
+retninger og forventer `linje.inbound-email.v1` for den konfigurerte innboksen.
+Hold klokken synkronisert. Mottaket lagrer hendelsen og et eventuelt svar til
+behandling i samme transaksjon før det returnerer HTTP 200. Nøkkelen
+`inbound-id` gjør at du kan gjenkjenne hendelsen etter nye forsøk, avspilling
+og omstart.
 
-Only the seeded demonstration order can receive a pending reply. Unknown object IDs and ordinary
-inbound messages stay in `inbound_events` for review. This is a single-project example: adapt the
-lookup and uniqueness scope for your own project/tenant model. Email content is untrusted. Route
-metadata identifies an object; the sender address and Linje signature do not authorize changing it.
-The example does not strip quoted replies, render HTML, scan attachments, or change order state.
+Bare demonstrasjonsordren kan få et svar til behandling i dette eksemplet.
+Ukjente objekt-ID-er og vanlige innkommende meldinger blir liggende i
+`inbound_events` for gjennomgang. Eksemplet støtter ett prosjekt. Tilpass
+oppslaget og unikhetsregelen til prosjekt- og kundemodellen i appen din.
+Valider innholdet i e-posten. Metadata i svarruten identifiserer saken.
+Bruk appens tilgangsregler før du endrer den. Eksemplet lagrer ren tekst,
+inkludert sitert historikk, og lar HTML, vedlegg og ordrestatus være
+ubehandlet.
 
-Use a durable local disk for SQLite, protect and back up the database, and define retention for
-message content. A multi-instance deployment needs shared durable storage and an atomic unique
-constraint at the application boundary. Use a transactional outbox if a reply starts work in
-another system. Do not expose the database, `.env`, downloaded files, or inspection output as
-public web assets. Keep credentials in the environment, never in browser code.
+Bruk en disk med varig lagring for SQLite. Beskytt og sikkerhetskopier
+databasen, og bestem hvor lenge meldingsinnhold skal lagres. Flere instanser
+krever delt, varig lagring og en atomisk unikhetsregel. Bruk en transaksjonell
+utkø hvis et svar setter i gang arbeid i et annet system. Hold databasen,
+`.env`, nedlastede filer og inspeksjonsutskriften utenfor nettstedets
+offentlige filer. Oppbevar API-nøkler i miljøvariabler.
 
-`DEMO_FAIL_FIRST=1` is a local exercise that fails the first valid request before committing it.
-It resets on each process start. No live Linje call or real email is needed for the simulator/tests.
+`DEMO_FAIL_FIRST=1` gjør at den første gyldige forespørselen feiler før
+lagring. Flagget gjelder per prosess. Simulatoren og testene kan kjøres
+uten å kontakte Linje eller sende ekte e-post.
 
-## Files
+## Filer
 
-- `server.mjs`: signature verification, durable ingestion, pending order association
-- `setup.mjs`: creates local `.env` without overwriting existing configuration
-- `simulate.mjs`: synthetic signed delivery, retry, and duplicate
-- `inspect.mjs`: prints stored event IDs, object association, and attachment metadata
-- `download.mjs`: downloads one real attachment via the authenticated Linje API
-- `example.test.mjs`: HTTP, restart, transaction rollback, dedupe, and download tests
+- `server.mjs` verifiserer signaturer, lagrer hendelser og knytter svar til ordre
+- `setup.mjs` oppretter en lokal `.env` og bevarer en eventuell eksisterende konfigurasjon
+- `simulate.mjs` simulerer signert levering, nye forsøk og duplikater
+- `inspect.mjs` viser lagrede hendelses-ID-er, ordrekoblinger og filmetadata
+- `download.mjs` laster ned ett ekte vedlegg via Linjes autentiserte API
+- `example.test.mjs` tester HTTP, omstart, tilbakerulling, duplikater og nedlasting

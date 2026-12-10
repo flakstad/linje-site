@@ -1,18 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Email to Webhook | Linje</title>
+    <title>E-post til webhook | Linje</title>
     <meta
       name="description"
-      content="Turn incoming email into signed webhooks for support replies, customer-specific addresses, application events, and attachment intake."
+      content="Gjør innkommende e-post om til signerte webhooks for support, kundespesifikke adresser, vedlegg og hendelser i appen."
     />
-    <meta property="og:title" content="Email to Webhook | Linje" />
-    <meta property="og:description" content="Give your software an email address and receive messages, replies, and attachments as signed webhooks." />
+    <meta property="og:title" content="E-post til webhook | Linje" />
+    <meta property="og:description" content="Gi appen en e-postadresse og motta meldinger, svar og vedlegg som signerte webhooks." />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/email-to-webhook/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/email-to-webhook/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/email-to-webhook/" />
     <link rel="canonical" href="https://linje.systems/email-to-webhook/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,48 +30,45 @@
   <body class="docs-page" data-surface="email-to-webhook">
     <div class="signal-grid" aria-hidden="true"></div>
     <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+      <a class="brand" href="../index.html" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/email-to-webhook/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
     <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Guide</p>
-        <a href="#overview">Overview</a>
-        <a href="#create">Create inbox</a>
-        <a href="#event">Receive event</a>
-        <a href="#patterns">Patterns</a>
-        <a href="#reliability">Reliability</a>
-        <a href="#boundary">Boundary</a>
+      <aside class="docs-nav" aria-label="På denne siden">
+        <a href="#overview">Oversikt</a>
+        <a href="#create">Opprett innboks</a>
+        <a href="#event">Motta en hendelse</a>
+        <a href="#patterns">Bruksområder</a>
+        <a href="#reliability">Leveringshistorikk</a>
+        <a href="#boundary">Ansvarsdeling</a>
       </aside>
 
       <article class="docs-main">
         <section id="overview" class="docs-hero">
-          <p class="eyebrow">Email to Webhook</p>
-          <h1>Turn incoming email into an application event.</h1>
+          <h1>Få innkommende e-post i appen</h1>
           <p class="subhead">
-            Linje receives mail for provisioned inboxes, stores the raw message and attachments,
-            then posts a signed event to your application.
+            Linje mottar e-post for innboksene, lagrer originalmeldingen og vedleggene, og sender en signert hendelse til appen din.
           </p>
         </section>
 
         <section id="create" class="docs-section">
           <p>
-            Want to run the whole flow? Use the
-            <a href="../guides/receive-email-nodejs/">Node.js email-to-webhook tutorial</a>
-            for verified delivery, durable storage, and attachment downloads.
+            Vil du kjøre hele oppsettet? Følg
+            <a href="../guides/receive-email-nodejs/">Node.js-guiden for e-post og webhooks</a>
+            for signaturverifisering, varig lagring og nedlasting av vedlegg.
           </p>
           <div class="section-heading">
-            <p class="eyebrow">Quickstart</p>
-            <h2>Give your application an email address.</h2>
+            <h2>Gi appen en e-postadresse</h2>
           </div>
           <pre><code>curl -fsS \
   -X POST \
@@ -80,14 +80,13 @@
   }' \
   https://api.linje.systems/v1/inboxes</code></pre>
           <p>
-            Send mail directly to the provisioned inbox or forward an existing address into it.
+            Send e-post direkte til innboksen eller videresend fra en eksisterende adresse.
           </p>
         </section>
 
         <section id="event" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Event</p>
-            <h2>Receive parsed email and stable artifacts.</h2>
+            <h2>Motta strukturert e-post og tilgang til vedlegg</h2>
           </div>
           <pre><code>POST https://app.example.com/linje/inbound
 x-linje-inbound-id: ...
@@ -111,64 +110,55 @@ x-linje-signature: sha256=...
 
         <section id="patterns" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Patterns</p>
-            <h2>Use inboxes where email crosses into product logic.</h2>
+            <h2>Bruk innbokser der mottatt e-post skal behandles i appen</h2>
           </div>
           <div class="inline-notes">
             <div class="note">
-              <strong>Replies</strong>
+              <strong>Svar på e-post</strong>
               <p>
-                <a href="../reply-by-email-api/">Generate opaque Reply-To addresses</a> that carry
-                caller metadata back into your app.
+                <a href="../reply-by-email-api/">Opprett unike Reply-To-adresser</a> som gir appen de opprinnelige metadataene når et svar kommer inn.
               </p>
             </div>
             <div class="note">
-              <strong>Support intake</strong>
-              <p>Turn support addresses into durable webhook events.</p>
+              <strong>Kundestøtte</strong>
+              <p>Motta e-post til kundestøtte som webhook-hendelser med leveringshistorikk.</p>
             </div>
             <div class="note">
-              <strong>Attachments</strong>
-              <p>Receive documents, screenshots, invoices, and evidence files.</p>
+              <strong>Vedlegg</strong>
+              <p>Ta imot dokumenter, skjermbilder, fakturaer og dokumentasjon.</p>
             </div>
           </div>
         </section>
 
         <section id="reliability" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Reliability</p>
-            <h2>Store first. Sign, retry, inspect, and replay delivery.</h2>
+            <h2>Se og gjenta leveringsforsøk</h2>
           </div>
           <p>
-            Linje stores the raw message and attachments before callback delivery. Webhooks are
-            HMAC-signed and delivered at least once with automatic retry and an inspectable attempt
-            history. Replay redelivers the existing email event instead of creating a new message.
+            Linje lagrer originalmeldingen og vedleggene før levering. Hver webhook er HMAC-signert. Linje prøver på nytt ved midlertidige feil og viser forsøkene i leveringshistorikken. Ny avspilling leverer samme hendelse igjen.
           </p>
-          <p><a href="../webhook-replay/">Read the webhook replay guide.</a></p>
+          <p><a href="../webhook-replay/">Les guiden til ny avspilling.</a></p>
         </section>
 
         <section id="boundary" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Boundary</p>
-            <h2>Linje delivers the event. Your app owns the workflow.</h2>
+            <h2>Appen bestemmer hva som skjer med e-posten</h2>
           </div>
           <p>
-            Linje does not extract fields, triage support cases, or run rules based on message
-            contents. It delivers stable email artifacts to the system that owns that business
-            logic.
+            Linje leverer meldingen og vedleggene til systemet som eier forretningslogikken. Der kan appen hente ut felter, sortere støttesaker og håndtere oppfølging.
           </p>
         </section>
 
         <section class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Next step</p>
-            <h2>Start with inbound email, then add outbound when you need it.</h2>
+            <h2>Motta e-post først, og legg til sending ved behov</h2>
           </div>
           <p>
             <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_email_webhook_start" data-event="linje.signup_started"
-              >Send an email to your webhook</a
+              >Send e-post til webhooken din</a
             >
             <a class="button button-ghost" href="https://api.linje.systems/portal/login" data-track="cta_email_webhook_sign_in"
-              >Sign in</a
+              >Logg inn</a
             >
           </p>
         </section>
@@ -178,17 +168,17 @@ x-linje-signature: sha256=...
     <footer class="site-footer docs-footer">
       <p>Linje</p>
       <div>
-        <a href="../docs/">Docs</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-webhook/">Inbound webhooks</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../docs/">Dokumentasjon</a>
+        <a href="../transactional-email-api/">Transaksjonell e-post</a>
+        <a href="../inbound-email-webhook/">Webhooks for innkommende e-post</a>
+        <a href="../reply-by-email-api/">Svar på e-post</a>
+        <a href="../webhook-replay/">Spill av på nytt</a>
+        <a href="../pricing/">Priser</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
     </footer>
     <script src="../site-config.js"></script>
     <script src="../app.js"></script>

@@ -1,342 +1,156 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Email Reply Routing API with Application Context | Linje</title>
-    <meta name="description" content="Give each order, claim, case, or workflow an opaque Reply-To address. Receive replies and attachments as signed, correlated, replayable events." />
-    <meta property="og:title" content="Email Reply Routing API with Application Context | Linje" />
-    <meta property="og:description" content="Let customers reply by email without losing application context. Keep your current outbound provider." />
+    <title>Koble e-postsvar til riktig sak | Linje</title>
+    <meta name="description" content="Gi en faktura, ordre eller supportsak sin egen svaradresse. Linje tar imot kundens e-postsvar og sender det til appen din med riktig kontekst." />
+    <meta property="og:title" content="Koble e-postsvar til riktig sak | Linje" />
+    <meta property="og:description" content="Gi en faktura, ordre eller supportsak sin egen svaradresse. Linje tar imot kundens e-postsvar og sender det til appen din med riktig kontekst." />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/reply-by-email-api/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/reply-by-email-api/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/reply-by-email-api/" />
     <link rel="canonical" href="https://linje.systems/reply-by-email-api/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="../docs/docs.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body class="docs-page" data-surface="reply-by-email-api">
-    <div class="signal-grid" aria-hidden="true"></div>
-    <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+  <body class="landing-page" data-surface="reply-by-email-api">
+    <header class="concept-bar">
+      <a class="brand" href="/" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/" aria-current="page">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/reply-by-email-api/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
-    <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Guide</p>
-        <a href="#overview">Overview</a>
-        <a href="#sidecar">Keep your provider</a>
-        <a href="#providers">Provider guides</a>
-        <a href="#use-cases">Use cases</a>
-        <a href="#why">Route abstraction</a>
-        <a href="#create">Create route</a>
-        <a href="#send">Use Reply-To</a>
-        <a href="#payload">Receive reply</a>
-        <a href="#lifecycle">Lifecycle</a>
-        <a href="#both-directions">Both directions</a>
-        <a href="#boundary">Boundary</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#start">Start</a>
-      </aside>
-
-      <article class="docs-main">
-        <section id="overview" class="docs-hero">
-          <p class="eyebrow">Reply by Email API</p>
-          <h1>Let customers reply by email without losing application context.</h1>
-          <p class="subhead">Give each order, claim, case, or workflow an opaque Reply-To address. When someone replies, Linje sends your application a signed event containing the original context, message content, and attachments.</p>
-        </section>
-
-        <section id="sidecar" class="docs-section">
-          <p>
-            Build a complete flow with the
-            <a href="../guides/reply-to-email-object/">guide to attaching replies to the right object</a>.
-            It uses a runnable Node.js receiver and keeps your existing outbound provider.
-          </p>
-          <div class="section-heading">
-            <p class="eyebrow">Reply sidecar</p>
-            <h2>Keep your current outbound provider.</h2>
-          </div>
-          <p>
-            Continue sending through Resend, SendGrid, Mailgun, SES, or your existing email stack.
-            Put the Linje-generated address in <code>Reply-To</code>; Linje handles the inbound
-            reply, correlation, signed delivery, retries, and replay. Moving outbound email to
-            Linje is optional.
-          </p>
-        </section>
-
-        <section id="providers" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Provider guides</p>
-            <h2>Keep the sender you already use.</h2>
-          </div>
-          <div class="quickstart-grid">
-            <a href="../inbound-email-for-amazon-ses/">
-              <strong>Amazon SES</strong>
-              <span>Add replies without assembling receipt rules, storage, parsing, and correlation.</span>
-            </a>
-            <a href="../sendgrid-inbound-parse-alternative/">
-              <strong>SendGrid</strong>
-              <span>Compare Inbound Parse with application-aware reply routes.</span>
-            </a>
-            <a href="../mailgun-inbound-email-alternative/">
-              <strong>Mailgun</strong>
-              <span>Compare Routes and Forwards with managed per-object addresses.</span>
-            </a>
-            <a href="../resend-inbound-email-alternative/">
-              <strong>Resend</strong>
-              <span>Add explicit route metadata and lifecycle to correlated replies.</span>
-            </a>
-          </div>
-        </section>
-
-        <section id="use-cases" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Use cases</p>
-            <h2>Keep email replies inside the product that owns the context.</h2>
-          </div>
-          <div class="inline-notes">
-            <div class="note">
-              <strong>Claims and orders</strong>
-              <p>Attach a customer's answer to the claim or order that prompted it.</p>
-            </div>
-            <div class="note">
-              <strong>Support and cases</strong>
-              <p>Turn the reply into a comment on the correct ticket or application case.</p>
-            </div>
-            <div class="note">
-              <strong>Documents</strong>
-              <p>Receive requested files against the right application, claim, or review.</p>
-            </div>
-          </div>
-        </section>
-
-        <section id="why" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Why reply routes</p>
-            <h2>Use an application abstraction instead of assembling correlation primitives.</h2>
-          </div>
-          <p>
-            Some email providers expose recipient tags or other inbound primitives. Linje manages
-            the route, its immutable application context, and the delivery lifecycle as one
-            project-scoped resource.
-          </p>
-          <div class="docs-table" role="table" aria-label="Generic inbound primitives and Linje reply routes">
-            <div class="docs-row docs-head" role="row">
-              <span role="columnheader">Generic inbound primitives</span>
-              <span role="columnheader">Linje reply route</span>
-              <span role="columnheader">Application result</span>
-            </div>
-            <div class="docs-row" role="row">
-              <span role="cell">Generate a token and persist its mapping</span>
-              <span role="cell">Create a route with immutable metadata</span>
-              <span role="cell">Context arrives in the event</span>
-            </div>
-            <div class="docs-row" role="row">
-              <span role="cell">Own token lifecycle, expiry, and lookup</span>
-              <span role="cell">Manage one opaque route resource</span>
-              <span role="cell">No business identifier in the address</span>
-            </div>
-            <div class="docs-row" role="row">
-              <span role="cell">Integrate provider-specific delivery semantics</span>
-              <span role="cell">Receive a signed, replayable event</span>
-              <span role="cell">One inspectable reply boundary</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="create" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Route</p>
-            <h2>Create a project-scoped reply address.</h2>
-          </div>
-          <h3>1. Create a generated inbox for your webhook</h3>
-          <pre><code>curl -fsS \
-  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
-  -H "content-type: application/json" \
-  -d '{"webhook-url":"https://app.example.com/linje/inbound"}' \
-  https://api.linje.systems/v1/inboxes/provision</code></pre>
-          <p>Copy the returned <code>inbox.id</code> and store the one-time webhook secret.</p>
-          <h3>2. Create a reply route for one application object</h3>
-          <pre><code>curl -fsS \
-  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
-  -H "Idempotency-Key: 018f47d2-89ab-4cde-8123-456789abcdef" \
-  -H "content-type: application/json" \
-  -d '{
-    "inbox-id":"&lt;returned-inbox-id&gt;",
-    "metadata":{
-      "claim_id":"claim_123",
-      "customer_id":"cus_17"
-    }
-  }' \
+    <main class="landing-shell">
+      <section id="overview" class="landing-section product-intro">
+        <h1>Koble kundesvar til riktig faktura, ordre eller sak</h1>
+        <p class="subhead">Gi hver sak sin egen svaradresse. Linje sender kundens svar til appen sammen med referansen du la inn.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_reply-by-email-api_hero_start" data-event="linje.signup_started">Kom i gang gratis</a>
+          <a class="button button-ghost" href="/guides/reply-to-email-object/">Se integrasjonsguiden</a>
+        </div>
+      </section>
+      <nav class="product-nav" aria-label="På denne siden">
+        <a href="#sidecar">Behold dagens utsender</a>
+        <a href="#use-cases">Bruksområder</a>
+        <a href="#create">Svaradresse</a>
+        <a href="#payload">Webhook</a>
+        <a href="#providers">E-postleverandører</a>
+        <a href="#start">Kom i gang</a>
+      </nav>
+      <section id="sidecar" class="landing-section product-section">
+        <h2>Behold dagens e-postleverandør</h2>
+        <div class="product-content">
+          <p>Prøv Linje på én e-postflyt du allerede har. Sett adressen fra Linje som <code>Reply-To</code> når du sender, så leverer Linje svaret til appen din som en webhook.</p>
+          <a href="#providers">Se eksempler for din e-postleverandør</a>
+        </div>
+      </section>
+      <section id="use-cases" class="landing-section product-section">
+        <h2>Én svaradresse per sak</h2>
+        <div class="product-content">
+          <p>Legg kundens vedlegg på riktig faktura, vis et spørsmål på riktig ordre eller føy et svar til en supportsak.</p>
+          <p id="why">Linje genererer adressen uten å legge fakturanummer eller andre interne identifikatorer i den.</p>
+        </div>
+      </section>
+      <section id="create" class="landing-section product-section">
+        <h2>Opprett en svaradresse</h2>
+        <div class="product-content">
+          <p><a href="/inbound-email-api/#create">Opprett først en innboks</a>. Bruk en ny UUID som idempotensnøkkel for hver ny svaradresse. Lagre adressen fra svaret.</p>
+          <pre class="landing-code"><code>curl -fsS \
+  -H &quot;Authorization: Bearer $LINJE_PROJECT_TOKEN&quot; \
+  -H &quot;Idempotency-Key: 018f47d2-89ab-44c1-9722-456789abcdef&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;inbox-id&quot;:&quot;&lt;innboks-id&gt;&quot;,
+    &quot;metadata&quot;:{&quot;faktura-id&quot;:&quot;1042&quot;}
+  }&#x27; \
   https://api.linje.systems/v1/reply-routes</code></pre>
-          <pre><code>{
-  "reply-route": {
-    "id":"route_...",
-    "address":"r+012345...@in.linje.systems",
-    "metadata":{
-      "claim_id":"claim_123",
-      "customer_id":"cus_17"
-    },
-    "active":true
+        </div>
+      </section>
+      <section id="send" class="landing-section product-section">
+        <h2>Sett adressen som Reply-To</h2>
+        <div class="product-content">
+          <p>Bruk adressen fra API-svaret i <code>Reply-To</code>-feltet. Kunden kan svare som vanlig.</p>
+          <a href="/guides/reply-to-email-object/">Følg hele integrasjonen i Node.js</a>
+        </div>
+      </section>
+      <section id="payload" class="landing-section product-section">
+        <h2>Les svaret og konteksten</h2>
+        <div class="product-content">
+          <p>Linje sender en signert webhook med meldingen, vedleggene og <code>route.metadata</code>. Her kan appen slå opp faktura 1042.</p>
+          <pre class="landing-code"><code>{
+  &quot;route&quot;: {
+    &quot;id&quot;: &quot;route_...&quot;,
+    &quot;metadata&quot;: {&quot;faktura-id&quot;:&quot;1042&quot;}
   }
 }</code></pre>
-          <p>Use a fresh UUIDv4 as the idempotency key for each logical route. Concurrent and sequential exact retries return the same route and address; conflicting reuse returns 409. After retention cleanup, a retry returns 410 so a purged address cannot be revived or rebound.</p>
-        </section>
-
-        <section id="send" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Outbound</p>
-            <h2>Use the generated address as Reply-To.</h2>
-          </div>
-          <pre><code>From: claims@example.com
-To: customer@example.com
-Reply-To: r+012345...@in.linje.systems
-Subject: Claim claim_123</code></pre>
-          <p>
-            These are ordinary email headers. The message can be sent through Linje or another
-            transactional email provider.
-          </p>
-        </section>
-
-        <section id="payload" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Inbound</p>
-            <h2>The reply arrives with caller metadata.</h2>
-          </div>
-          <pre><code>POST https://app.example.com/linje/inbound
-x-linje-inbound-id: ...
-x-linje-delivery-id: ...
-x-linje-timestamp: ...
-x-linje-signature: sha256=...
-
-{
-  "schema":"linje.inbound-email.v1",
-  "inbound-id":"...",
-  "inbox-id":"claims",
-  "route": {
-    "id":"route_...",
-    "metadata":{
-      "claim_id":"claim_123",
-      "customer_id":"cus_17"
-    }
-  },
-  "email": {
-    "from":[{"email":"customer@example.com"}],
-    "subject":"Re: Your order",
-    "in-reply-to":["&lt;linje...@tx.example.com&gt;"],
-    "references":[]
-  },
-  "content":{"text":"The requested photo is attached."},
-  "attachments":[
-    {
-      "filename":"photo.pdf",
-      "download":{"url":"https://api.linje.systems/..."}
-    }
-  ]
-}</code></pre>
-        </section>
-
-        <section id="lifecycle" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Lifecycle</p>
-            <h2>Expire or disable addresses without changing metadata.</h2>
-          </div>
-          <pre><code>curl -fsS -X PATCH \
-  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
-  -H "content-type: application/json" \
-  -d '{"active":false}' \
-  https://api.linje.systems/v1/reply-routes/route_...</code></pre>
-          <p>Disabled, expired, malformed, and unknown routes do not reach the target inbox webhook and do not expose caller metadata.</p>
-          <p>Route listings accept <code>inbox-id</code>, <code>cursor</code>, and <code>limit</code>. The default page size is 100 and the maximum is 500. Responses use <code>next-cursor</code> pagination.</p>
-          <p>The complete address is returned only on creation and exact idempotent retries, so store it when you create the route. Metadata is immutable and limited to 16 KiB.</p>
-          <p>Disabled and expired routes can be removed after the configured retention window; Linje retains only a minimal hash tombstone.</p>
-          <p><a href="https://api.linje.systems/v1/openapi.json">Inspect the complete OpenAPI 3.1 contract.</a></p>
-        </section>
-
-        <section id="both-directions" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">The complete product</p>
-            <h2>Want one system for both directions?</h2>
-          </div>
-          <p>
-            Linje also sends transactional email, with idempotent enqueueing, retries, delivery
-            events, bounce handling, suppression, and inspectable timelines. Keeping your current
-            sender is an adoption option, not a product limitation.
-          </p>
-          <p><a href="../transactional-email-api/">See the transactional email API.</a></p>
-        </section>
-
-        <section id="boundary" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Boundary</p>
-            <h2>Correlation is not workflow.</h2>
-          </div>
-          <p>Linje tells your application which route received the email. Your application decides whether the message updates an order, creates a comment, or does nothing. Linje does not become a helpdesk, rules engine, or shared inbox.</p>
-        </section>
-
-        <section id="pricing" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Pricing</p>
-            <h2>Free during preview. Paid plans start at $5/month.</h2>
-          </div>
-          <p>
-            Create an account and test the complete reply flow without entering payment details.
-            Creating and keeping reply routes does not consume message usage. Each customer reply
-            counts once when Linje accepts it; webhook retries and replay are included. After
-            preview, choose 500 messages free, 5,000 for $5/month, or 50,000 for $25/month.
-          </p>
-          <p><a href="../pricing/" data-track="cta_reply_pricing">See pricing and usage details.</a></p>
-        </section>
-
-        <section id="start" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Self-service quickstart</p>
-            <h2>Route one real reply back to the right object.</h2>
-          </div>
-          <p>
-            Keep your outbound provider, create one reply route, and verify that text and an
-            attachment reach the correct application object through a signed webhook.
-          </p>
-          <p>
-            <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_reply_start" data-event="linje.signup_started"
-              >Add replies to one real email flow</a
-            >
-            <a class="button button-ghost" href="../docs/" data-track="cta_reply_docs"
-              >Read the API docs</a
-            >
-          </p>
-        </section>
-      </article>
+        </div>
+      </section>
+      <section id="lifecycle" class="landing-section product-section">
+        <h2>Styr hvor lenge adressen virker</h2>
+        <div class="product-content">
+          <p>Du kan sette en utløpsdato eller slå av en adresse. Metadataene låses ved opprettelse. En identisk gjentakelse med samme idempotensnøkkel gir samme adresse så lenge ruten finnes.</p>
+          <a href="https://api.linje.systems/v1/openapi.json">Se hele API-kontrakten</a>
+        </div>
+      </section>
+      <section id="providers" class="landing-section product-section">
+        <h2>Eksempler for e-postleverandører</h2>
+        <div class="product-content">
+          <ul class="plain-links">
+            <li><a href="/inbound-email-for-amazon-ses/">Amazon SES</a></li>
+            <li><a href="/sendgrid-inbound-parse-alternative/">SendGrid</a></li>
+            <li><a href="/mailgun-inbound-email-alternative/">Mailgun</a></li>
+            <li><a href="/resend-inbound-email-alternative/">Resend</a></li>
+          </ul>
+          <p id="both-directions">Med <a href="/transactional-email-api/">Linjes sende-API</a> kan du samle sending og mottak.</p>
+          <p id="boundary">Appen din bestemmer hvordan svaret behandles videre.</p>
+          <p id="pricing"><a href="/pricing/" data-track="cta_reply_pricing">Se priser og hvordan e-postene telles</a></p>
+        </div>
+      </section>
+      <section id="start" class="landing-section landing-start">
+        <h2>Koble ditt første kundesvar</h2>
+        <p>Opprett en svaradresse og prøv flyten med én faktura eller sak.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_reply_start" data-event="linje.signup_started">Kom i gang gratis</a>
+          <a class="button button-ghost" href="/docs/" data-track="cta_reply_docs">Les dokumentasjonen</a>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer docs-footer">
-      <p>Linje</p>
-      <div>
-        <a href="../docs/">Docs</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-webhook/">Inbound webhooks</a>
-        <a href="../email-to-webhook/">Email to webhook</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/">Linje</a>
+        <p>Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <div class="footer-column">
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/inbound-email-webhook/">Innkommende webhooks</a>
+        <a href="/email-to-webhook/">E-post til webhook</a>
+        <a href="/privacy.html">Personvern</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_signal_sign_in">Logg inn</a>
+      </div>
+      <div class="footer-column">
+        <a href="/inbound-email-for-amazon-ses/">Motta svar med Amazon SES</a>
+        <a href="/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/resend-inbound-email-alternative/">Svar med Resend</a>
+      </div>
     </footer>
-    <script src="../site-config.js"></script>
-    <script src="../app.js"></script>
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

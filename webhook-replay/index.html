@@ -1,18 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Email Webhook Replay | Linje</title>
+    <title>Spill av en e-postwebhook på nytt | Linje</title>
     <meta
       name="description"
-      content="Replay failed inbound and outbound email webhooks with durable attempts, stable event ids, and signed delivery."
+      content="Spill av mislykkede webhooks for innkommende og utgående e-post på nytt. Se tidligere forsøk og bruk stabile hendelses-ID-er."
     />
-    <meta property="og:title" content="Email Webhook Replay | Linje" />
-    <meta property="og:description" content="Recover failed inbound and outbound email webhook delivery without creating a new email event." />
+    <meta property="og:title" content="Spill av en e-postwebhook på nytt | Linje" />
+    <meta property="og:description" content="Lever en mislykket e-postwebhook på nytt med samme hendelses-ID." />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/webhook-replay/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/webhook-replay/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/webhook-replay/" />
     <link rel="canonical" href="https://linje.systems/webhook-replay/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,42 +30,38 @@
   <body class="docs-page" data-surface="webhook-replay">
     <div class="signal-grid" aria-hidden="true"></div>
     <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+      <a class="brand" href="../index.html" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/webhook-replay/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
     <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Guide</p>
-        <a href="#overview">Overview</a>
-        <a href="#inbound">Inbound replay</a>
-        <a href="#outbound">Outbound replay</a>
-        <a href="#dedupe">Dedupe</a>
+      <aside class="docs-nav" aria-label="På denne siden">
+        <a href="#overview">Oversikt</a>
+        <a href="#inbound">Spill av innkommende hendelser</a>
+        <a href="#outbound">Spill av utgående hendelser</a>
+        <a href="#dedupe">Unngå duplikater</a>
       </aside>
 
       <article class="docs-main">
         <section id="overview" class="docs-hero">
-          <p class="eyebrow">Webhook Replay</p>
-          <h1>Recover when your webhook was down.</h1>
+          <h1>Lever webhooken på nytt etter en feil</h1>
           <p class="subhead">
-            Linje records webhook attempts for inbound email and outbound delivery events. When a
-            downstream endpoint fails, replay the existing record instead of asking the sender to
-            try again.
+            Linje registrerer forsøk for webhooks om innkommende e-post og levering av utgående meldinger. Hvis endepunktet feiler, kan du levere den samme hendelsen på nytt.
           </p>
         </section>
 
         <section id="inbound" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Inbound</p>
-            <h2>Replay an inbound email webhook.</h2>
+            <h2>Spill av en webhook for innkommende e-post på nytt</h2>
           </div>
           <pre><code>curl -fsS \
   -X POST \
@@ -72,8 +71,7 @@
 
         <section id="outbound" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Outbound</p>
-            <h2>Replay a message lifecycle event.</h2>
+            <h2>Spill av en leveringshendelse på nytt</h2>
           </div>
           <pre><code>curl -fsS \
   -X POST \
@@ -83,12 +81,10 @@
 
         <section id="dedupe" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Idempotency</p>
-            <h2>Webhook delivery is at least once.</h2>
+            <h2>En webhook kan leveres flere ganger</h2>
           </div>
           <p>
-            Use stable event ids to dedupe in your application. Delivery ids are useful for logs,
-            but each retry receives a new delivery id.
+            Bruk den stabile hendelses-ID-en for å unngå duplikater i appen. Leverings-ID-en er nyttig ved logging og endres ved hvert forsøk.
           </p>
         </section>
       </article>
@@ -97,17 +93,17 @@
     <footer class="site-footer docs-footer">
       <p>Linje</p>
       <div>
-        <a href="../docs/">Docs</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-webhook/">Inbound webhooks</a>
-        <a href="../email-to-webhook/">Email to webhook</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../docs/">Dokumentasjon</a>
+        <a href="../transactional-email-api/">Transaksjonell e-post</a>
+        <a href="../inbound-email-webhook/">Webhooks for innkommende e-post</a>
+        <a href="../email-to-webhook/">E-post til webhook</a>
+        <a href="../reply-by-email-api/">Svar på e-post</a>
+        <a href="../pricing/">Priser</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
     </footer>
     <script src="../site-config.js"></script>
     <script src="../app.js"></script>

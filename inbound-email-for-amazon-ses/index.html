@@ -1,21 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Inbound Email for Amazon SES | Linje</title>
+    <title>Innkommende e-post med Amazon SES | Linje</title>
     <meta
       name="description"
-      content="Keep Amazon SES for transactional sending. Add application-aware email replies without assembling receipt rules, S3, Lambda, MIME parsing, correlation, and webhook delivery."
+      content="Behold Amazon SES til utsending. Knytt e-postsvar til riktig sak uten å bygge mottak, MIME-tolkning og webhook-levering selv."
     />
-    <meta property="og:title" content="Inbound Email for Amazon SES | Linje" />
+    <meta property="og:title" content="Innkommende e-post med Amazon SES | Linje" />
     <meta
       property="og:description"
-      content="Keep SES for sending. Turn replies into signed events on the right application object."
+      content="Behold utsendingen i SES og motta svar som signerte hendelser på riktig sak."
     />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/inbound-email-for-amazon-ses/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/inbound-email-for-amazon-ses/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/inbound-email-for-amazon-ses/" />
     <link rel="canonical" href="https://linje.systems/inbound-email-for-amazon-ses/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,90 +33,83 @@
   <body class="docs-page" data-surface="inbound-email-for-amazon-ses">
     <div class="signal-grid" aria-hidden="true"></div>
     <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+      <a class="brand" href="../index.html" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/inbound-email-for-amazon-ses/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
     <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Amazon SES</p>
-        <a href="#overview">Overview</a>
-        <a href="#build-or-buy">Build or buy</a>
-        <a href="#route">Create route</a>
-        <a href="#reply-to">Use with SES</a>
-        <a href="#event">Receive event</a>
-        <a href="#both-directions">Both directions</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#start">Start</a>
+      <aside class="docs-nav" aria-label="På denne siden">
+        <a href="#overview">Oversikt</a>
+        <a href="#build-or-buy">Bygge eller kjøpe</a>
+        <a href="#route">Opprett svarrute</a>
+        <a href="#reply-to">Bruk med SES</a>
+        <a href="#event">Motta en hendelse</a>
+        <a href="#both-directions">Send og motta</a>
+        <a href="#pricing">Priser</a>
+        <a href="#start">Kom i gang</a>
       </aside>
 
       <article class="docs-main">
         <section id="overview" class="docs-hero">
-          <p class="eyebrow">Inbound email for Amazon SES</p>
-          <h1>Keep SES for sending. Add application-aware replies.</h1>
+          <h1>Bruk Linje til å motta svar på SES-e-post</h1>
           <p class="subhead">
-            Put a Linje-generated address in <code>Reply-To</code>. When the recipient replies,
-            Linje returns the message, attachments, and original application context as a signed,
-            replayable webhook event.
+            Sett en svaradresse fra Linje i <code>Reply-To</code>. Når mottakeren svarer, leverer Linje meldingen, vedleggene og den opprinnelige konteksten som en signert webhook du kan spille av på nytt.
           </p>
         </section>
 
         <section id="build-or-buy" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">A separate inbound boundary</p>
-            <h2>Do not assemble the inbound half of SES unless you want to own it.</h2>
+            <h2>Slik håndterer SES og Linje mottak</h2>
           </div>
           <p>
-            Amazon SES can receive email. Its native model uses receipt rules and can pass messages
-            through services such as S3, SNS, and Lambda. Your application then owns the remaining
-            parsing, correlation, delivery, and operational lifecycle.
+            Amazon SES kan motta e-post. Mottaksreglene i SES kan sende meldinger videre via tjenester som S3, SNS og Lambda. Appen din står så for tolkning, kobling til saken, levering og drift.
           </p>
-          <div class="docs-table" role="table" aria-label="Amazon SES inbound build and Linje sidecar comparison">
+          <div class="docs-table" role="table" aria-label="Sammenligning av e-postmottak i Amazon SES og Linje">
             <div class="docs-row docs-head" role="row">
-              <span role="columnheader">Build on SES receiving</span>
-              <span role="columnheader">Add Linje inbound</span>
-              <span role="columnheader">What stays yours</span>
+              <span role="columnheader">Bygg mottak på SES</span>
+              <span role="columnheader">Bruk Linje til mottak</span>
+              <span role="columnheader">Ditt ansvar</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Configure receipt rules and AWS resources</span>
-              <span role="cell">Use a hosted inbound address</span>
-              <span role="cell">Your SES outbound setup</span>
+              <span role="cell">Konfigurer mottaksregler og AWS-ressurser</span>
+              <span role="cell">Bruk en innkommende adresse fra Linje</span>
+              <span role="cell">Eksisterende SES-oppsett for utsending</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Store or transport raw MIME</span>
-              <span role="cell">Receive normalized content and attachment references</span>
-              <span role="cell">Your application workflow</span>
+              <span role="cell">Lagre eller transporter rå MIME</span>
+              <span role="cell">Motta strukturert innhold og referanser til vedlegg</span>
+              <span role="cell">Arbeidsflyten i appen</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Persist token-to-object mappings</span>
-              <span role="cell">Create an opaque route with immutable metadata</span>
-              <span role="cell">Your object and authorization model</span>
+              <span role="cell">Lagre koblingen mellom nøkler og objekter</span>
+              <span role="cell">Opprett en unik svaradresse med faste metadata</span>
+              <span role="cell">Appens objekter og tilgangsregler</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Build callback signing, retry, replay, and inspection</span>
-              <span role="cell">Receive a signed, retryable, replayable event</span>
-              <span role="cell">Your idempotent event handler</span>
+              <span role="cell">Bygg signering, nye forsøk, avspilling og leveringshistorikk</span>
+              <span role="cell">Motta en signert hendelse med nye forsøk og avspilling</span>
+              <span role="cell">Hendelsesmottak med duplikatkontroll</span>
             </div>
           </div>
           <p>
             <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-concepts.html"
-              >Read Amazon's SES receiving model.</a
+              >Les SES-veiledningen.</a
             >
           </p>
         </section>
 
         <section id="route" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Application context</p>
-            <h2>Create a reply route for one real object.</h2>
+            <h2>Opprett en svarrute for én sak</h2>
           </div>
           <pre><code>curl -fsS \
   -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
@@ -141,23 +137,20 @@
 
         <section id="reply-to" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">No outbound migration</p>
-            <h2>Keep the SES send path unchanged.</h2>
+            <h2>Behold dagens utsending med SES</h2>
           </div>
           <pre><code>From: claims@example.com
 To: customer@example.com
 Reply-To: r+012345...@in.linje.systems
 Subject: Claim claim_123</code></pre>
           <p>
-            Continue using your SES identities, templates, reputation, bounce handling, and sending
-            code. The only change to this flow is the generated <code>Reply-To</code> value.
+            Fortsett å bruke identitetene, malene, omdømmet, returhåndteringen og utsendingskoden i SES. På meldingen trenger du kun å endre verdien av <code>Reply-To</code> .
           </p>
         </section>
 
         <section id="event" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Reply to application event</p>
-            <h2>Receive the reply with the route context attached.</h2>
+            <h2>Motta svaret sammen med metadataene</h2>
           </div>
           <pre><code>POST https://app.example.com/linje/inbound
 x-linje-inbound-id: ...
@@ -183,39 +176,30 @@ x-linje-signature: sha256=...
 
         <section id="both-directions" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">The complete product</p>
-            <h2>Linje can also send the outbound email.</h2>
+            <h2>Linje kan også sende utgående e-post</h2>
           </div>
           <p>
-            The SES sidecar is one adoption path. Linje remains bidirectional application email
-            infrastructure: transactional email out, inbound email and replies back into your
-            application. Move neither, either, or both directions based on the boundary you need.
+            Bruk Linje til å motta e-post og svar, til å sende transaksjonell e-post eller til begge deler.
           </p>
-          <p><a href="../transactional-email-api/">See Linje's transactional email API.</a></p>
+          <p><a href="../transactional-email-api/">Se Linjes API for transaksjonell e-post.</a></p>
         </section>
 
         <section id="pricing" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Pricing</p>
-            <h2>Free during preview. Paid plans start at $5/month.</h2>
+            <h2>Prøv svarflyten gratis</h2>
           </div>
           <p>
-            Create an account and test the complete reply flow without entering payment details.
-            Creating and keeping reply routes does not consume message usage. Each customer reply
-            counts once when Linje accepts it; webhook retries and replay are included. After
-            preview, choose 500 messages free, 5,000 for $5/month, or 50,000 for $25/month.
+            Opprett en konto og test svarflyten uten å legge inn betalingsinformasjon. Hvert kundesvar teller én gang når Linje tar imot meldingen. Svarruter, nye webhook-forsøk og ny avspilling bruker ingen ekstra meldinger.
           </p>
-          <p><a href="../pricing/" data-track="cta_ses_pricing">See pricing and usage details.</a></p>
+          <p><a href="../pricing/" data-track="cta_ses_pricing">Se priser og hva som teller som bruk.</a></p>
         </section>
 
         <section id="start" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Self-service quickstart</p>
-            <h2>Add replies to one real SES email flow.</h2>
+            <h2>Prøv å motta svar på én e-post fra SES</h2>
           </div>
           <p>
-            Choose one order, claim, case, or document request. Keep the existing SES send, add the
-            generated <code>Reply-To</code>, and verify that a real reply reaches the correct object.
+            Velg én ordre, reklamasjon, sak eller dokumentforespørsel. Behold utsendingen i SES og bruk den genererte adressen i <code>Reply-To</code>. Kontroller at et ekte svar havner på riktig sak.
           </p>
           <p>
             <a
@@ -223,10 +207,10 @@ x-linje-signature: sha256=...
               href="https://api.linje.systems/portal/login"
               data-track="cta_ses_reply_start"
               data-event="linje.signup_started"
-              >Add replies to one real SES email flow</a
+              >Motta svar på e-post fra SES</a
             >
             <a class="button button-ghost" href="../docs/" data-track="cta_ses_docs"
-              >Read the API docs</a
+              >Les API-dokumentasjonen</a
             >
           </p>
         </section>
@@ -236,17 +220,17 @@ x-linje-signature: sha256=...
     <footer class="site-footer docs-footer">
       <p>Linje</p>
       <div>
-        <a href="../docs/">Docs</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-api/">Inbound email API</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../docs/">Dokumentasjon</a>
+        <a href="../transactional-email-api/">Transaksjonell e-post</a>
+        <a href="../inbound-email-api/">API for innkommende e-post</a>
+        <a href="../reply-by-email-api/">Svar på e-post</a>
+        <a href="../webhook-replay/">Spill av på nytt</a>
+        <a href="../pricing/">Priser</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
     </footer>
     <script src="../site-config.js"></script>
     <script src="../app.js"></script>

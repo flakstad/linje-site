@@ -1,64 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Attach email replies to the right application object | Linje</title>
-<meta name="description" content="Keep your existing email provider and route replies to the right order or ticket using opaque Reply-To addresses, immutable metadata, and a runnable Node.js example." />
-<meta property="og:title" content="Attach email replies to the right application object | Linje" />
-<meta property="og:description" content="Keep your existing email provider and route replies to the right order or ticket using opaque Reply-To addresses, immutable metadata, and a runnable Node.js example." />
+<title>Knytt e-postsvar til riktig ordre | Linje</title>
+<meta name="description" content="Behold e-postleverandøren og koble svar til riktig ordre eller sak med unike Reply-To-adresser, faste metadata og et kjørbart Node.js-eksempel." />
+<meta property="og:title" content="Knytt e-postsvar til riktig ordre | Linje" />
+<meta property="og:description" content="Behold e-postleverandøren og koble svar til riktig ordre eller sak med unike Reply-To-adresser, faste metadata og et kjørbart Node.js-eksempel." />
+<meta property="og:locale" content="nb_NO" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://linje.systems/guides/reply-to-email-object/" /><meta name="twitter:card" content="summary" />
+<link rel="alternate" hreflang="nb" href="https://linje.systems/guides/reply-to-email-object/" />
+<link rel="alternate" hreflang="en" href="https://linje.systems/en/guides/reply-to-email-object/" />
 <link rel="canonical" href="https://linje.systems/guides/reply-to-email-object/" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css" /><link rel="stylesheet" href="/docs/docs.css" /><link rel="stylesheet" href="/guides/guides.css" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Attach email replies to the right application object", "description": "Keep your existing email provider and route replies to the right order or ticket using opaque Reply-To addresses, immutable metadata, and a runnable Node.js example.", "url": "https://linje.systems/guides/reply-to-email-object/", "inLanguage": "en", "author": {"@type": "Organization", "name": "Flakstad Software AS", "url": "https://linje.systems/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Knytt e-postsvar til riktig ordre", "description": "Behold e-postleverandøren og koble svar til riktig ordre eller sak med unike Reply-To-adresser, faste metadata og et kjørbart Node.js-eksempel.", "url": "https://linje.systems/guides/reply-to-email-object/", "inLanguage": "nb", "author": {"@type": "Organization", "name": "Flakstad Software AS", "url": "https://linje.systems/"}}</script>
 </head>
 <body class="docs-page guide-page" data-surface="guides-reply-to-email-object">
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content">Hopp til innhold</a>
 <header class="concept-bar docs-bar">
-<a class="brand" href="/">Linje</a>
-<nav class="site-nav" aria-label="Top navigation">
-<a href="/docs/">Docs</a><a href="/guides/" aria-current="true">Guides</a>
-<a href="/inbound-email-api/">Inbound email</a><a href="/reply-by-email-api/">Replies</a>
-<a href="/pricing/">Pricing</a><a href="https://api.linje.systems/portal/login" data-track="cta_guide_start" data-event="linje.signup_started">Start free</a>
-</nav></header>
+<a class="brand" href="/" aria-label="Linje, forsiden">Linje</a>
+<nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/guides/">Guider</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/guides/reply-to-email-object/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+      </nav></header>
 <main class="docs-shell" id="main-content">
-<aside class="docs-nav" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#overview">Overview</a><a href="#receiver">The shared receiver</a><a href="#route">Create a route</a><a href="#send">Set Reply-To</a><a href="#associate">Associate the reply</a><a href="#boundary">Review the content</a><a href="#acceptance">Test the reply flow</a><a href="#lifecycle">Close the route</a><a href="#next">Try one notification</a></aside>
+<aside class="docs-nav" aria-label="På denne siden"><a href="#overview">Oversikt</a><a href="#receiver">Det felles mottaket</a><a href="#route">Opprett en svarrute</a><a href="#send">Sett Reply-To</a><a href="#associate">Knytt svaret til ordren</a><a href="#boundary">Vurder innholdet</a><a href="#acceptance">Test svarflyten</a><a href="#lifecycle">Lukk svarruten</a><a href="#next">Prøv med ett varsel</a></aside>
 <article class="docs-main">
-<section class="docs-hero" id="overview"><p class="eyebrow">Implementation guide</p><h1>Attach email replies to the right application object</h1><p class="subhead">Let a customer reply to an order notification. Preserve the order context, receive attachments, and store one pending reply for each inbound message.</p></section>
-<section id="problem" class="docs-section"><h2>The notification already knows which order it belongs to.</h2>
+<section class="docs-hero" id="overview"><h1>Knytt e-postsvar til riktig ordre</h1><p class="subhead">Knytt svar og vedlegg fra e-post til riktig ordre i appen.</p></section>
+<section id="problem" class="docs-section"><h2>Lever svaret til ordren varselet gjelder</h2>
 
-<p>Your application sends an update about <code>order_82921</code>. The customer hits Reply and attaches
-a delivery note. You want that message alongside the order, without asking them to sign in, find the
-order, and paste the same answer into a form.</p>
-<p>The missing piece is a durable mapping from the reply address to the application object.
-A subject such as “Re: Your order” cannot identify the object reliably. A single support mailbox
-also needs additional routing logic.</p>
-<p>In this example, your backend creates an opaque Linje reply address carrying
-<code>{"order-id":"order_82921"}</code>. Your existing sender uses it as <code>Reply-To</code>.
-When the customer replies, the webhook includes the original metadata.</p>
-<ol class="guide-flow" aria-label="Reply workflow"><li>Order notification</li><li>Opaque Reply-To</li><li>Customer reply</li><li>Pending order reply</li></ol>
-<p>The order and customer are illustrative. The downloadable example seeds one demonstration order;
-it does not connect to your order system or send any live email by itself.</p>
-</section><section id="receiver" class="docs-section"><h2>Use the same verified receiver.</h2>
+<p>Appen din sender en oppdatering om <code>order_82921</code>. Kunden trykker på Svar og legger ved en følgeseddel. Meldingen skal vises på ordren, uten at kunden må logge inn og fylle ut et eget skjema.</p>
+<p>Appen trenger en varig kobling fra svaradressen til ordren. Et emne som «Sv: Ordren din» sier lite om hvilken ordre det gjelder. En felles supportinnboks trenger dessuten egne regler for å sortere svar.</p>
+<p>Her oppretter appen en unik svaradresse i Linje og knytter den til
+<code>{"order-id":"order_82921"}</code>. E-postleverandøren din bruker adressen som <code>Reply-To</code>. Når kunden svarer, inneholder webhooken de opprinnelige metadataene.</p>
+<ol class="guide-flow" aria-label="Flyt for e-postsvar"><li>Ordrevarsel</li><li>Unik Reply-To-adresse</li><li>Kundens svar</li><li>Ordresvar til behandling</li></ol>
+<p>Ordren og kunden er fiktive. Eksemplet oppretter én demonstrasjonsordre lokalt. Du kan kjøre det uten å koble til ordresystemet ditt eller sende e-post.</p>
+</section><section id="receiver" class="docs-section"><h2>Bruk det samme verifiserte mottaket</h2>
 
-<p>Start with <a href="/guides/receive-email-nodejs/">the Node.js email-to-webhook guide</a> and its
-<a href="/examples/inbound-replies.zip" download data-track="guide_example_download">complete source download</a>.
-It provides a local simulator, raw-body HMAC verification, SQLite storage, and an attachment downloader.</p>
-<p>For a real reply, complete that guide's inbox setup first. You need a Linje project token, an
-active inbox in that project, and its generated ID in the receiver's <code>.env</code>. Keep the
-receiver running behind your public HTTPS webhook. This article starts at that point.</p>
-<p>The local simulator already includes <code>route.metadata.order-id</code>, so you can also inspect
-the object mapping without creating a route or sending email:</p>
+<p>Start med <a href="/guides/receive-email-nodejs/">Node.js-guiden for e-post og webhooks</a> og
+<a href="/examples/inbound-replies.zip" download data-track="guide_example_download">last ned kildekoden</a>. Der finner du en lokal simulator, HMAC-verifisering av de opprinnelige forespørselsbytene, SQLite-lagring og nedlasting av vedlegg.</p>
+<p>For å motta ekte svar, sett først opp innboksen som beskrevet i guiden. Du trenger prosjektets API-nøkkel, en aktiv innboks i prosjektet og innboksens genererte ID i mottakets <code>.env</code>. La mottaket kjøre bak det offentlige HTTPS-endepunktet. Denne guiden fortsetter derfra.</p>
+<p>Den lokale simulatoren inneholder allerede <code>route.metadata.order-id</code>. Du kan dermed se hvordan svaret kobles til ordren uten å opprette en svarrute eller sende e-post:</p>
 <pre tabindex="0"><code>node --env-file=.env simulate.mjs
 node inspect.mjs</code></pre>
-<p>One invocation simulates repeated delivery of a single reply. It produces one pending reply row,
-not three. Real route creation is the next step.</p>
-</section><section id="route" class="docs-section"><h2>Create one reply address for the object.</h2>
+<p>Én kjøring simulerer flere leveringer av ett svar. De gir til sammen én rad til behandling. Nå kan du opprette en ekte svarrute.</p>
+</section><section id="route" class="docs-section"><h2>Opprett én svaradresse for ordren</h2>
 
-<p>Generate a random UUIDv4 once for this logical route. Keep that key and the exact request if you
-need to retry; a new key creates a different route. Substitute your actual inbox ID:</p>
+<p>Generer én tilfeldig UUIDv4 per svarrute. Behold nøkkelen og den opprinnelige forespørselen til et eventuelt nytt forsøk. Bruker du en ny nøkkel, opprettes en ny rute. Sett inn din egen innboks-ID:</p>
 <pre tabindex="0"><code>umask 077
 export LINJE_PROJECT_TOKEN=&#x27;your-project-token&#x27;
 export ROUTE_KEY=&quot;$(node -e &#x27;console.log(require(&quot;node:crypto&quot;).randomUUID())&#x27;)&quot;
@@ -75,47 +72,34 @@ curl -fsS https://api.linje.systems/v1/reply-routes \
 node -e &#x27;
   const route = JSON.parse(require(&quot;node:fs&quot;).readFileSync(&quot;route.json&quot;))[&quot;reply-route&quot;];
   console.log(&quot;Route ID:&quot;, route.id);
-  console.log(&quot;Reply address:&quot;, route.address);
+  console.log(&quot;Svaradresse:&quot;, route.address);
 &#x27;</code></pre>
-<p>The response contains <code>reply-route.id</code> and <code>reply-route.address</code>. The opaque
-address contains no readable order ID. Persist the route ID, returned address, and retry key in your
-application's order context before sending the notification.</p>
-<p>The raw address is returned on creation and exact idempotent retries while the route exists.
-List and detail responses omit it. Retrying the same key with different metadata returns 409.
-Metadata is immutable for that route, so later replies keep their original meaning.</p>
-<p>In a real application, create routes only after authenticating and authorizing the user or job
-that owns the object. Keep metadata minimal; it will appear in your webhook payloads and storage.</p>
-</section><section id="send" class="docs-section"><h2>Set Reply-To in the sender you already use.</h2>
+<p>Svaret inneholder <code>reply-route.id</code> og <code>reply-route.address</code>. Svaradressen skjuler ordre-ID-en. Lagre ID-en til svarruten, adressen og nøkkelen sammen med ordren i appen før du sender varselet.</p>
+<p>API-et gir deg den fullstendige adressen når du oppretter ruten eller gjentar samme forespørsel med samme nøkkel mens ruten finnes. Liste- og detaljkall utelater adressen. Bruker du samme nøkkel med andre metadata, returnerer API-et 409. Metadataene er faste per rute, slik at senere svar beholder den opprinnelige sammenhengen.</p>
+<p>Opprett ruter først etter at appen har verifisert identiteten og tilgangen til brukeren eller jobben som eier ordren. Begrens metadataene til det nødvendige. De følger med i webhooken og i lagringen.</p>
+</section><section id="send" class="docs-section"><h2>Sett Reply-To hos avsenderen din</h2>
 
-<p>Leave your existing SMTP or transactional email provider in place. Its outbound message needs
-the generated address in the standard <code>Reply-To</code> header. The provider-specific SDK field
-may be named differently; the resulting email headers should look like this:</p>
+<p>Behold SMTP- eller e-postleverandøren du bruker. Sett den genererte adressen i standardheaderen <code>Reply-To</code> på den utgående meldingen. Feltet i leverandørens SDK kan ha et annet navn. Selve e-postheaderne skal se slik ut:</p>
 <pre tabindex="0"><code>From: orders@your-verified-domain.example
 To: customer@example.net
 Reply-To: r+&lt;opaque-token&gt;@in.linje.systems
-Subject: Your order update
+Subject: Oppdatering om ordren din
 
-Please reply with the delivery note for your order.</code></pre>
-<p>Copy the exact address from your route response; do not construct it from the order ID.
-The customer replies normally. A new email sent directly to the same route address also carries
-the object context, even without a matching email thread header.</p>
-<p>If you already send with Linje, its message API takes <code>reply-to</code> as an array. In your
-own outbound integration, the request fields would be:</p>
+Svar med følgeseddelen for ordren din.</code></pre>
+<p>Kopier adressen nøyaktig fra API-svaret. Kunden svarer som vanlig, og en ny e-post sendt direkte til samme adresse får også samme ordrekontekst, selv uten en matchende trådheader.</p>
+<p>Bruker du allerede Linje til sending, tar meldings-API-et <code>reply-to</code> som en liste. Forespørselen vil da se slik ut:</p>
 <pre tabindex="0"><code>{
   &quot;idempotency-key&quot;: &quot;order-82921-delivery-note-request&quot;,
   &quot;from&quot;: &quot;orders@your-verified-domain.example&quot;,
   &quot;to&quot;: [&quot;customer@example.net&quot;],
   &quot;reply-to&quot;: [&quot;the-exact-address-from-your-route-response&quot;],
-  &quot;subject&quot;: &quot;Your order update&quot;,
-  &quot;text&quot;: &quot;Please reply with the delivery note for your order.&quot;
+  &quot;subject&quot;: &quot;Oppdatering om ordren din&quot;,
+  &quot;text&quot;: &quot;Svar med følgeseddelen for ordren din.&quot;
 }</code></pre>
-<p>These are illustrative addresses. For a real send, use a verified sender domain and a recipient
-you control. Reply-route creation and outbound sending are separate retryable operations. Preserve
-the route result before sending, and use your sender's idempotency mechanism for the notification.</p>
-</section><section id="associate" class="docs-section"><h2>Read the route metadata from the verified event.</h2>
+<p>Adressene er eksempler. Når du sender en ekte e-post, bruk et verifisert avsenderdomene og en mottaker du kontrollerer. Du kan gjenta ruteopprettelse og sending uavhengig av hverandre. Lagre ruten før du sender, og bruk avsenderens idempotensmekanisme for varselet.</p>
+</section><section id="associate" class="docs-section"><h2>Les svarrutens metadata fra den verifiserte hendelsen</h2>
 
-<p>The receiver sees the normal inbound envelope plus <code>route</code>. Here is the relevant part
-of an illustrative payload:</p>
+<p>Mottaket ser de vanlige feltene for innkommende e-post, pluss <code>route</code>. Her er den relevante delen av et eksempel:</p>
 <pre tabindex="0"><code>{
   &quot;schema&quot;: &quot;linje.inbound-email.v1&quot;,
   &quot;event-id&quot;: &quot;event-identifier&quot;,
@@ -125,11 +109,10 @@ of an illustrative payload:</p>
     &quot;id&quot;: &quot;route_identifier&quot;,
     &quot;metadata&quot;: {&quot;order-id&quot;: &quot;order_82921&quot;}
   },
-  &quot;content&quot;: {&quot;text&quot;: &quot;Here is the delivery note.&quot;},
+  &quot;content&quot;: {&quot;text&quot;: &quot;Her er følgeseddelen.&quot;},
   &quot;attachments&quot;: []
 }</code></pre>
-<p>In <a href="/examples/inbound-replies/server.mjs">the complete receiver</a>, the transaction
-looks up the order and inserts the pending reply alongside the event:</p>
+<p>I <a href="/examples/inbound-replies/server.mjs">det komplette mottaket</a>slår transaksjonen opp ordren og lagrer svaret til behandling sammen med hendelsen:</p>
 <pre tabindex="0"><code>export function saveEvent(db, event) {
   db.exec(&quot;BEGIN IMMEDIATE&quot;);
   try {
@@ -156,66 +139,49 @@ looks up the order and inserts the pending reply alongside the event:</p>
     throw error;
   }
 }</code></pre>
-<p>The demo seeds only <code>order_82921</code>. If the object is unknown, or there is no route,
-the email stays in <code>inbound_events</code> and inspection shows it as unmatched. It does not
-invent a new order. Replace that lookup with your own project-scoped object lookup and a review
-path for deleted, closed, or inaccessible objects.</p>
-<p>Use <code>route.metadata</code> for this association. Linje can also provide a separate
-<code>correlation</code> object when thread headers match a Linje-sent message. That optional
-header-based match is independent of the reply route and is not required when you keep another
-outbound provider.</p>
-</section><section id="boundary" class="docs-section"><h2>A reply identifies context; your app decides what to do.</h2>
+<p>Eksemplet oppretter bare <code>order_82921</code>. Hvis ordren er ukjent eller hendelsen mangler en svarrute, blir e-posten liggende i <code>inbound_events</code> og vises som ukoblet. Bruk appens oppslag innenfor prosjektet, og håndter slettede, avsluttede eller utilgjengelige ordre.</p>
+<p>Bruk <code>route.metadata</code> for å gjøre denne koblingen. Linje kan også levere et separat
+<code>correlation</code>-objekt når trådheaderne matcher en melding sendt med Linje. Denne koblingen fungerer uavhengig av svarruten. Den er valgfri når du beholder en annen avsender.</p>
+</section><section id="boundary" class="docs-section"><h2>Appen vurderer hva svaret skal føre til</h2>
 
-<p>A delivery note is evidence for a person or workflow to review. Receiving it should not silently
-approve a claim, cancel an order, or change a delivery address. The example stores the reply as
-<code>pending_review</code> and never changes order state.</p>
-<p>The webhook signature authenticates the Linje delivery. It does not authenticate the person who
-sent the email. A route address can be forwarded, and an email's From address can be spoofed.
-Apply your application's identity and authorization rules before sensitive actions.</p>
-<p>Treat text, HTML, subjects, and attachments as untrusted input. The example stores plain text
-without rendering it; it does not strip quoted history or signatures. Escape content when displaying
-it. Download files with <code>download.mjs</code> from the first guide and apply your own file policy.</p>
-</section><section id="acceptance" class="docs-section"><h2>Test the reply flow while the route is active.</h2>
+<p>En følgeseddel kan inngå i en manuell vurdering eller arbeidsflyt. Motta og vurder dokumentet før du godkjenner en reklamasjon, avbestiller en ordre eller endrer en adresse. Eksemplet lagrer svaret som
+<code>pending_review</code> og lar ordren beholde statusen sin.</p>
+<p>Webhook-signaturen bekrefter at meldingen kom via Linje. Den bekrefter ikke hvem som sendte e-posten. En svaradresse kan videresendes, og From-adressen kan forfalskes. Bruk appens regler for identitet og tilgang før sensitive handlinger.</p>
+<p>Behandle tekst, HTML, emner og vedlegg som uverifisert innhold. Eksemplet lagrer ubehandlet ren tekst uten å vise den. Sitert tekst og signaturer blir liggende. Masker tegn som kan tolkes som HTML ved visning. Last ned filer med <code>download.mjs</code> fra den første guiden, og bruk appens regler for filhåndtering.</p>
+</section><section id="acceptance" class="docs-section"><h2>Test svarflyten mens ruten er aktiv</h2>
 
-<p>Send one real notification to yourself with the generated Reply-To address. Reply with a small
-attachment, and verify the inbound ID, order mapping, and one new pending row using
-<code>node inspect.mjs</code>. Download the attachment with <code>download.mjs</code> and compare
-its bytes with the file you sent.</p>
-<p>Replay that inbound message using the first guide: the row count should stay unchanged. Then
-send a second reply and confirm that it creates a second new row on the same order. If you ran the
-local simulator earlier, its synthetic rows will also be present; identify the real replies by
-their inbound IDs.</p>
-<p>Keep the route active until these checks are complete. The next section disables it.</p>
-</section><section id="lifecycle" class="docs-section"><h2>Close the reply route deliberately.</h2>
+<p>Send et ekte varsel til deg selv med den genererte Reply-To-adressen. Svar med et lite vedlegg. Sjekk meldings-ID-en, koblingen til ordren og at det finnes én ny rad til behandling ved å kjøre
+<code>node inspect.mjs</code>. Last ned vedlegget med <code>download.mjs</code> og sammenlign det med filen du sendte.</p>
+<p>Spill av den innkommende meldingen på nytt som beskrevet i første guide. Antallet rader skal være det samme. Send et nytt svar og kontroller at det oppretter en andre rad på samme ordre. Hvis du har kjørt simulatoren, kan du skille ekte svar fra testdata ved hjelp av ID-ene til de innkommende meldingene.</p>
+<p>Hold ruten aktiv til du er ferdig med kontrollene. Neste del viser hvordan du deaktiverer den.</p>
+</section><section id="lifecycle" class="docs-section"><h2>Bestem når svarruten skal stenges</h2>
 
-<p>Choose whether a route belongs to the whole order, one conversation, or one document request.
-An order may stay replyable for months; a completed document request may need to stop accepting
-answers earlier. Linje supports disabling the route or setting <code>expires-at-ms</code>.</p>
+<p>Velg om ruten gjelder hele ordren, én samtale eller en enkelt dokumentforespørsel. En ordre kan være åpen for svar i flere måneder, mens en ferdig dokumentforespørsel kan stenges tidligere. I Linje kan du deaktivere ruten eller sette <code>expires-at-ms</code>.</p>
 <pre tabindex="0"><code>export ROUTE_ID=&#x27;the-returned-route-id&#x27;
 curl -fsS -X PATCH \
   &quot;https://api.linje.systems/v1/reply-routes/$ROUTE_ID&quot; \
   -H &quot;Authorization: Bearer $LINJE_PROJECT_TOKEN&quot; \
   -H &#x27;Content-Type: application/json&#x27; \
   --data-binary &#x27;{&quot;active&quot;:false}&#x27;</code></pre>
-<p>A disabled, expired, or unknown address does not deliver a correlated reply to your inbox webhook.
-Disabling does not withdraw emails already sent or erase replies already received. Plan how your
-application handles a late answer before choosing an expiry policy.</p>
+<p>En deaktivert, utløpt eller ukjent adresse gir ingen koblet levering til innboksens webhook. Tidligere meldinger og mottatte svar blir liggende. Avgjør hvordan appen håndterer svar som kommer sent, før du bestemmer utløpstiden.</p>
 </section>
-<section id="next" class="docs-section"><h2>Add this to one existing notification.</h2>
+<section id="next" class="docs-section"><h2>Legg til svar på ett eksisterende varsel</h2>
 
-<p>Pick a notification that already invites a useful response. Keep your sender, create a route,
-and verify one real reply against the correct object before extending the pattern.</p>
-<p><a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="guide_replies_signup" data-event="linje.signup_started">Create a Linje project</a>
-<a class="button button-ghost" href="/guides/receive-email-nodejs/">Build the receiver first</a></p>
-<p>Reference: <a href="/reply-by-email-api/">reply-route API</a> · <a href="/inbound-email-api/">inbound email API</a> ·
-<a href="https://api.linje.systems/v1/openapi.json">public OpenAPI contract</a>.</p>
+<p>Velg et varsel det er nyttig å kunne svare på. Behold avsenderen, opprett en rute og sjekk at et ekte svar havner på riktig ordre før du bruker samme oppsett flere steder.</p>
+<p><a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="guide_replies_signup" data-event="linje.signup_started">Opprett et Linje-prosjekt</a>
+<a class="button button-ghost" href="/guides/receive-email-nodejs/">Bygg mottaket først</a></p>
+<ul class="guide-references" aria-label="Referanser">
+  <li><a href="/reply-by-email-api/">API for svarruter</a></li>
+  <li><a href="/inbound-email-api/">API for innkommende e-post</a></li>
+  <li><a href="https://api.linje.systems/v1/openapi.json">offentlig OpenAPI-kontrakt</a></li>
+</ul>
 </section>
 </article></main>
 <footer class="site-footer docs-footer">
-<p>Linje</p><div><a href="/docs/">Docs</a><a href="/guides/">Guides</a>
-<a href="/inbound-email-api/">Inbound email API</a><a href="/reply-by-email-api/">Replies</a>
-<a href="/webhook-replay/">Replay</a><a href="/pricing/">Pricing</a><a href="/privacy.html">Privacy</a></div>
-<p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+<p>Linje</p><div><a href="/docs/">Dokumentasjon</a><a href="/guides/">Guider</a>
+<a href="/inbound-email-api/">API for innkommende e-post</a><a href="/reply-by-email-api/">Svar på e-post</a>
+<a href="/webhook-replay/">Spill av på nytt</a><a href="/pricing/">Priser</a><a href="/privacy.html">Personvern</a></div>
+<p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
 </footer>
 <script src="/site-config.js"></script><script src="/app.js"></script>
 </body></html>

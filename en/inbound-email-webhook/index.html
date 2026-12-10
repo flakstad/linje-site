@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inbound Email Webhooks | Linje</title>
+    <meta
+      name="description"
+      content="Receive inbound email as signed JSON webhooks with attachments, retries, replay, and inspection."
+    />
+    <meta property="og:title" content="Inbound Email Webhooks | Linje" />
+    <meta property="og:description" content="Receive inbound email and attachments as signed JSON webhooks with replayable delivery." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://linje.systems/en/inbound-email-webhook/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/inbound-email-webhook/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/inbound-email-webhook/" />
+    <link rel="canonical" href="https://linje.systems/en/inbound-email-webhook/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body class="docs-page" data-surface="en-inbound-email-webhook">
+    <div class="signal-grid" aria-hidden="true"></div>
+    <header class="concept-bar docs-bar">
+      <a class="brand" href="/en/">Linje</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/transactional-email-api/">Sending</a>
+        <a href="/en/inbound-email-api/">Receiving</a>
+        <a href="/en/reply-by-email-api/">Replies</a>
+        <a href="/en/docs/">Docs</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/inbound-email-webhook/" lang="nb" hreflang="nb">Norsk</a>
+        <a href="https://api.linje.systems/portal/login?lang=en">Sign in</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <aside class="docs-nav">
+        <a href="#overview">Overview</a>
+        <a href="#create">Create inbox</a>
+        <a href="#payload">Payload</a>
+        <a href="#verify">Verify</a>
+        <a href="#start">Start</a>
+      </aside>
+
+      <article class="docs-main">
+        <section id="overview" class="docs-hero">
+          <h1>Receive email inside your application.</h1>
+          <p class="subhead">
+            Provision inboxes, receive inbound email as signed webhooks, download attachments, and
+            replay delivery when your endpoint fails.
+          </p>
+        </section>
+
+        <section id="create" class="docs-section">
+          <div class="section-heading">
+            <h2>Create or update an inbound address.</h2>
+          </div>
+          <pre><code>curl -fsS \
+  -X POST \
+  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{
+    "id":"support",
+    "webhook-url":"https://app.example.com/linje/inbound"
+  }' \
+  https://api.linje.systems/v1/inboxes</code></pre>
+        </section>
+
+        <section id="payload" class="docs-section">
+          <div class="section-heading">
+            <h2>Linje posts a stable envelope to your endpoint.</h2>
+          </div>
+          <pre><code>POST https://app.example.com/linje/inbound
+x-linje-inbound-id: ...
+x-linje-delivery-id: ...
+x-linje-timestamp: ...
+x-linje-signature: sha256=...
+
+{
+  "schema":"linje.inbound-email.v1",
+  "event-id":"...",
+  "inbound-id":"...",
+  "inbox-id":"support",
+  "email": {
+    "from":[{"email":"customer@example.com"}],
+    "subject":"Need help",
+    "in-reply-to":[],
+    "references":[]
+  },
+  "attachments":[
+    {"download":{"url":"https://api.linje.systems/..."}}
+  ]
+}</code></pre>
+        </section>
+
+        <section id="verify" class="docs-section">
+          <div class="section-heading">
+            <h2>Verify against raw request body bytes.</h2>
+          </div>
+          <pre><code>expected = HMAC_SHA256(secret, timestamp + "." + raw_body)
+x-linje-signature = "sha256=&lt;hex&gt;"</code></pre>
+          <p>
+            Webhook delivery is at least once. Use the payload event id or inbound id to dedupe.
+          </p>
+        </section>
+
+        <section id="start" class="docs-section">
+          <p>
+            For a complete implementation, follow the
+            <a href="/en/guides/receive-email-nodejs/">Node.js email and attachment guide</a>.
+            It includes a receiver, SQLite deduplication, and a local failure-and-retry exercise.
+          </p>
+          <div class="section-heading">
+            <h2>Deliver one inbound email to your webhook.</h2>
+          </div>
+          <p>
+            <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_inbound_webhook_start" data-event="linje.signup_started"
+              >Receive your first inbound email</a
+            >
+            <a class="button button-ghost" href="/en/docs/" data-track="cta_inbound_webhook_docs"
+              >Read the API docs</a
+            >
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/en/">Linje</a>
+        <p>Flakstad Software AS<br />Org. no. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      </div>
+      <div class="footer-column">
+        <a href="/en/docs/">Documentation</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/inbound-email-webhook/">Inbound email webhooks</a>
+        <a href="/en/webhook-replay/">Webhook replay</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/en/privacy.html">Privacy</a>
+      </div>
+      <div class="footer-column">
+        <a href="/en/inbound-email-for-amazon-ses/">Replies with Amazon SES</a>
+        <a href="/en/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/en/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/en/resend-inbound-email-alternative/">Replies with Resend</a>
+      </div>
+    </footer>
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

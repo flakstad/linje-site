@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · Linje integration guides · existing palette */
+/* Critique: show the delivery flow and readable code before supporting detail. */
 .guide-page .docs-shell {
   grid-template-columns: 170px minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
@@ -30,6 +32,7 @@
 }
 
 .guide-page .docs-section p {
+  max-width: 65ch;
   margin: 1.2rem 0;
   line-height: 1.85;
 }
@@ -39,7 +42,7 @@
 }
 
 .guide-page code {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--font-code);
   font-size: 0.88em;
   overflow-wrap: anywhere;
 }
@@ -64,7 +67,6 @@
   gap: 0.8rem;
   margin: 2rem 0;
   padding: 0;
-  counter-reset: steps;
 }
 
 .guide-flow li {
@@ -73,28 +75,19 @@
   font-size: 0.85rem;
 }
 
-.guide-flow li::before {
-  display: block;
-  counter-increment: steps;
-  content: "0" counter(steps);
-  font-family: "IBM Plex Mono", monospace;
-  color: var(--accent);
-}
-
 .guide-cards {
   display: grid;
-  gap: 1.5rem;
 }
 
 .guide-cards > a {
   display: block;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--line);
   text-decoration: none;
 }
 
 .guide-cards h3 {
-  margin-top: 1rem;
+  margin-top: 0;
   line-height: 1.4;
   font-size: 1.35rem;
 }
@@ -139,4 +132,12 @@
   .guide-flow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.guide-references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  padding: 0;
 }

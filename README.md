@@ -16,6 +16,13 @@ python3 -m http.server 8787
 # open http://localhost:8787
 ```
 
+## Language versions
+
+Bokmål is the main site language. Each public page has an English counterpart under `/en/`.
+Paired pages have their own canonical URLs, reciprocal `hreflang` links, and a language switch
+immediately before sign-in and signup in the main navigation. English signup passes `lang=en` to the portal.
+The site checks keep the prices and message allowances in sync across the two languages.
+
 ## Practical guides and runnable example
 
 The public `/guides/` hub links two implementation articles:
@@ -45,6 +52,7 @@ For a full local integration check against a Linje source checkout:
 
 ```sh
 python3 scripts/verify-guides-integration.py --linje-source /path/to/linje
+python3 scripts/verify-guides-integration.py --language en --linje-source /path/to/linje
 ```
 
 This requires Clojure, Node.js 24, curl, unzip, and a free port 3000. It downloads the example from

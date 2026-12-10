@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | Linje</title>
+    <meta name="description" content="How Linje handles account information, referral sources, and website analytics." />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/privacy.html" />
+    <link rel="canonical" href="https://linje.systems/en/privacy.html" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="legal-page" data-surface="en-privacy">
+    <header class="concept-bar docs-bar">
+      <a class="brand" href="/en/" aria-label="Linje, home">Linje</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/transactional-email-api/">Sending</a>
+        <a href="/en/inbound-email-api/">Receiving</a>
+        <a href="/en/reply-by-email-api/">Replies</a>
+        <a href="/en/docs/">Docs</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/privacy.html" lang="nb" hreflang="nb">Norsk</a>
+        <a href="https://api.linje.systems/portal/login?lang=en">Sign in</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
+      </nav>
+    </header>
+
+    <main class="legal-shell">
+      <h1>How Linje handles account and visitor data</h1>
+      <p>
+        Linje uses your email address to send sign-in links and manage your portal account. Your email address is excluded from PostHog events.
+      </p>
+      <p>
+        When analytics is configured, the site records page views, the entry page, campaign parameters, and clicks on selected actions. Session recording and automatic interaction capture are disabled. Linje strips query parameters from recorded page and referral URLs and discards IP addresses. Website analytics exclude email addresses, message content, attachment names, and application metadata.
+      </p>
+      <p>
+        PostHog runs without cookies. The browser tab retains first-page and campaign data and passes a limited set of first-visit data to signup. Product events use opaque identifiers and exclude email content and customer application metadata. Google Search Console provides aggregate search and site visibility statistics.
+      </p>
+      <p>
+        To request deletion of account or analytics data, email
+        <a href="mailto:hello@linje.systems">hello@linje.systems</a>.
+      </p>
+      <div class="legal-actions">
+        <a href="/en/">Home</a>
+        <a href="/en/docs/">Docs</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="https://api.linje.systems/portal/login?lang=en" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
+        <a href="https://api.linje.systems/portal/login?lang=en">Sign in</a>
+      </div>
+    </main>
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/en/">Linje</a>
+        <p>Flakstad Software AS<br />Org. no. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      </div>
+      <div class="footer-column">
+        <a href="/en/docs/">Documentation</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/inbound-email-webhook/">Inbound email webhooks</a>
+        <a href="/en/webhook-replay/">Webhook replay</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/en/privacy.html">Privacy</a>
+      </div>
+      <div class="footer-column">
+        <a href="/en/inbound-email-for-amazon-ses/">Replies with Amazon SES</a>
+        <a href="/en/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/en/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/en/resend-inbound-email-alternative/">Replies with Resend</a>
+      </div>
+    </footer>
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

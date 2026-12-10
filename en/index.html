@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linje | Email API for sending and receiving</title>
+    <meta
+      name="description"
+      content="Receive inbound email and attachments as signed webhooks. Give each order or case a reply address and get the original reference back."
+    />
+    <meta property="og:title" content="Linje | Email API for sending and receiving" />
+    <meta
+      property="og:description"
+      content="Receive email replies and attachments in your application."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://linje.systems/en/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/" />
+    <link rel="canonical" href="https://linje.systems/en/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="landing-page" data-surface="en-home">
+    <header class="concept-bar">
+      <a class="brand" href="/en/" aria-label="Linje, home">Linje</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/transactional-email-api/">Sending</a>
+        <a href="/en/inbound-email-api/">Receiving</a>
+        <a href="/en/reply-by-email-api/">Replies</a>
+        <a href="/en/docs/">Docs</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/" lang="nb" hreflang="nb">Norsk</a>
+        <a href="https://api.linje.systems/portal/login?lang=en">Sign in</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
+      </nav>
+    </header>
+    <main class="landing-shell">
+      <section class="landing-hero">
+        <div>
+          <h1>Send and receive email via API</h1>
+          <p>Send transactional email from your app, or receive messages and attachments as signed webhooks.</p>
+          <div class="hero-actions">
+            <a href="https://api.linje.systems/portal/login?lang=en" class="button button-primary" data-track="cta_en_home_start" data-event="linje.signup_started">Start free</a>
+            <a href="/en/guides/receive-email-nodejs/" class="button button-ghost">Try the Node.js guide</a>
+          </div>
+        </div>
+        <figure class="delivery-flow">
+          <figcaption>From customer reply to order record</figcaption>
+          <ol>
+            <li><strong>Create an address for the order</strong><code>POST /v1/reply-routes</code></li>
+            <li><strong>Set it as the reply address</strong><code>Reply-To: r+…@in.linje.systems</code></li>
+            <li><strong>Read the order ID in your webhook</strong><code>{"route":{"metadata":{"order-id":"1042"}}}</code></li>
+          </ol>
+        </figure>
+      </section>
+      <section class="landing-section flow-index">
+        <h2>Choose your integration</h2>
+        <ul class="flow-links">
+          <li><a href="/en/transactional-email-api/"><strong>Send transactional email</strong><span>Send receipts and sign-in links from your own domain.</span></a></li>
+          <li><a href="/en/email-to-webhook/"><strong>Email to webhook</strong><span>Receive email as structured JSON and fetch attachments.</span></a></li>
+          <li><a href="/en/inbound-email-api/"><strong>Inbound email API</strong><span>Create an inbox and inspect or replay delivery attempts.</span></a></li>
+          <li><a href="/en/guides/reply-to-email-object/"><strong>Replies for orders and cases</strong><span>Try the runnable example with your existing sender.</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/en/">Linje</a>
+        <p>Flakstad Software AS<br />Org. no. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      </div>
+      <div class="footer-column">
+        <a href="/en/docs/">Documentation</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/inbound-email-webhook/">Inbound email webhooks</a>
+        <a href="/en/webhook-replay/">Webhook replay</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/en/privacy.html">Privacy</a>
+      </div>
+      <div class="footer-column">
+        <a href="/en/inbound-email-for-amazon-ses/">Replies with Amazon SES</a>
+        <a href="/en/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/en/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/en/resend-inbound-email-alternative/">Replies with Resend</a>
+      </div>
+    </footer>
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

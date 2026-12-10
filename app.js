@@ -178,7 +178,7 @@
         window.location.hostname === "127.0.0.1"
       ) {
         console.error(
-          "LinjeSiteConfig.posthogKey variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once LinjeSiteConfig.posthogKey is configured"
+          "PostHog er deaktivert fordi LinjeSiteConfig.posthogKey mangler. Angi nøkkelen for å registrere hendelser."
         );
       }
       return;

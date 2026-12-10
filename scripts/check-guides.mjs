@@ -40,6 +40,37 @@ for (const pathname of guidePaths) {
   assert.match(html, /data-surface="guides/);
 }
 
+const translatedPaths = urls.map(url => new URL(url).pathname).filter(pathname => !pathname.startsWith("/en/"));
+for (const pathname of translatedPaths) {
+  for (const language of ["nb", "en"]) {
+    const variant = language === "en" ? `/en${pathname}` : pathname;
+    const canonical = `https://linje.systems${variant}`;
+    const html = readFileSync(fileFor(variant), "utf8");
+    assert.ok(urls.includes(canonical), `${variant}: missing from sitemap`);
+    assert.ok(html.includes(`<html lang="${language}">`), `${variant}: incorrect language`);
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`), `${variant}: incorrect canonical`);
+    const mainNav = html.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(mainNav, `${variant}: missing main navigation`);
+    const navLinks = [...mainNav.matchAll(/<a\b([^>]+)>[^<]*<\/a>/g)].map(match => match[1]);
+    assert.match(navLinks.at(-3), /hreflang="(?:nb|en)"/, `${variant}: misplaced language switch`);
+    assert.match(navLinks.at(-2), /href="https:\/\/api\.linje\.systems\/portal\/login(?:\?lang=en)?"/,
+      `${variant}: missing sign-in link`);
+    assert.match(navLinks.at(-1), /class="button button-primary"/, `${variant}: signup must be last`);
+    for (const [code, prefix] of [["nb", ""], ["en", "/en"]]) {
+      assert.ok(html.includes(`hreflang="${code}" href="https://linje.systems${prefix}${pathname}"`),
+        `${variant}: missing reciprocal ${code} alternate`);
+    }
+  }
+}
+
+const pricingValues = path => {
+  const html = readFileSync(fileFor(path), "utf8");
+  const table = html.match(/<table class="product-table">([\s\S]*?)<\/table>/)?.[1];
+  assert.ok(table, `${path}: missing pricing table`);
+  return [...table.matchAll(/<td>([^<]+)<\/td>/g)].map(match => match[1].replace(/[^0-9]/g, ""));
+};
+assert.deepEqual(pricingValues("/en/pricing/"), pricingValues("/pricing/"), "Prices and limits must match in both languages");
+
 const source = readFileSync(join(root, "examples/inbound-replies/server.mjs"), "utf8");
 const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
@@ -48,7 +79,10 @@ for (const [pathname, start, end] of [
   [guidePaths[2], "export function saveEvent", "export function makeReceiver"]
 ]) {
   const excerpt = source.slice(source.indexOf(start), source.indexOf(end)).trim();
-  assert.ok(readFileSync(fileFor(pathname), "utf8").includes(escape(excerpt)), `${pathname}: stale source excerpt`);
+  for (const prefix of ["", "/en"]) {
+    const variant = prefix + pathname;
+    assert.ok(readFileSync(fileFor(variant), "utf8").includes(escape(excerpt)), `${variant}: stale source excerpt`);
+  }
 }
 
 console.log(`Checked links/assets/anchors on ${urls.length} public pages, guide metadata, and executable source excerpts.`);

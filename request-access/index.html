@@ -1,19 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Start Free | Linje</title>
+    <title>Kom i gang gratis | Linje</title>
     <meta
       name="description"
-      content="Start using Linje for transactional email, inbound webhooks, and correlated replies. Free during preview."
+      content="Kom i gang med Linje for transaksjonell e-post, innkommende webhooks og svar koblet til riktig sak. Du kan bruke Linje gratis."
     />
-    <meta property="og:title" content="Start Free | Linje" />
-    <meta property="og:description" content="Create a Linje account with a magic link and start integrating immediately." />
+    <meta property="og:title" content="Kom i gang gratis | Linje" />
+    <meta property="og:description" content="Opprett en Linje-konto med en innloggingslenke og start integrasjonen." />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/request-access/" />
     <meta name="twitter:card" content="summary" />
     <meta name="robots" content="noindex,follow" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/request-access/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/request-access/" />
     <link rel="canonical" href="https://linje.systems/request-access/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,68 +31,50 @@
   <body class="docs-page" data-variant="request-access" data-surface="request-access">
     <div class="signal-grid" aria-hidden="true"></div>
     <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+      <a class="brand" href="../index.html" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/request-access/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
-    <main class="signal-main">
-      <section class="signup-section">
-        <div class="signup-copy">
-          <p class="eyebrow">Self-service preview</p>
-          <h1>Start with the email boundary your app needs.</h1>
-          <p>
-            Sign in with a magic link, create a project, and copy the API token. Linje is free
-            during preview, with conservative limits and no payment details required.
-          </p>
+    <main class="landing-shell">
+      <section class="landing-section landing-start">
+        <h1>Kom i gang med Linje</h1>
+        <p>Logg inn med en e-postlenke, opprett et prosjekt og hent API-nøkkelen din.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://api.linje.systems/portal/login"
+            data-track="cta_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+          <a class="button button-ghost" href="https://api.linje.systems/portal/login"
+            data-track="cta_start_sign_in">Logg inn</a>
         </div>
-
-        <div class="signup-closed-card">
-          <p class="signup-closed-title">No access request required</p>
-          <p>
-            Start with transactional sending, inbound email, or reply routing. They are different
-            entry points into the same bidirectional application-email product.
-          </p>
-          <div class="signup-closed-actions">
-            <a
-              class="button button-primary"
-              href="https://api.linje.systems/portal/login"
-              data-track="cta_start_free"
-              data-event="linje.signup_started"
-              >Start free</a
-            >
-            <a
-              class="button button-ghost"
-              href="https://api.linje.systems/portal/login"
-              data-track="cta_start_sign_in"
-              >Sign in</a
-            >
-          </div>
-        </div>
+      </section>
+      <section class="landing-section">
+        <h2>Bruk Linje gratis</h2>
+        <p>Du trenger ikke betalingskort. <a href="/pricing/">Se priser og meldingsgrenser</a>.</p>
       </section>
     </main>
 
     <footer class="site-footer docs-footer">
       <p>Linje</p>
       <div>
-        <a href="../docs/">Docs</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-webhook/">Inbound webhooks</a>
-        <a href="../email-to-webhook/">Email to webhook</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../docs/">Dokumentasjon</a>
+        <a href="../transactional-email-api/">Transaksjonell e-post</a>
+        <a href="../inbound-email-webhook/">Webhooks for innkommende e-post</a>
+        <a href="../email-to-webhook/">E-post til webhook</a>
+        <a href="../reply-by-email-api/">Svar på e-post</a>
+        <a href="../webhook-replay/">Spill av på nytt</a>
+        <a href="../pricing/">Priser</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
     </footer>
 
     <script src="../site-config.js"></script>

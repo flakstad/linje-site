@@ -1,170 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Transactional Email API | Linje</title>
-    <meta
-      name="description"
-      content="Use Linje as a transactional email API for product mail: magic links, receipts, password resets, invites, retries, bounces, and delivery events."
-    />
-    <meta property="og:title" content="Transactional Email API | Linje" />
-    <meta property="og:description" content="Send product email with inspectable delivery history, retries, bounces, and signed lifecycle events." />
+    <title>Transaksjonell e-post via API | Linje</title>
+    <meta name="description" content="Send kvitteringer, innloggingslenker og varsler fra eget domene. Følg leveringen og få statusendringer som signerte webhooks." />
+    <meta property="og:title" content="Transaksjonell e-post via API | Linje" />
+    <meta property="og:description" content="Send kvitteringer, innloggingslenker og varsler fra eget domene. Følg leveringen og få statusendringer som signerte webhooks." />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/transactional-email-api/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/transactional-email-api/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/transactional-email-api/" />
     <link rel="canonical" href="https://linje.systems/transactional-email-api/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="../docs/docs.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body class="docs-page" data-surface="transactional-email-api">
-    <div class="signal-grid" aria-hidden="true"></div>
-    <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+  <body class="landing-page" data-surface="transactional-email-api">
+    <header class="concept-bar">
+      <a class="brand" href="/" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/" aria-current="page">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/transactional-email-api/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
-    <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Guide</p>
-        <a href="#overview">Overview</a>
-        <a href="#request">Request</a>
-        <a href="#semantics">Semantics</a>
-        <a href="#events">Events</a>
-        <a href="#replies">Replies</a>
-        <a href="#start">Start</a>
-      </aside>
-
-      <article class="docs-main">
-        <section id="overview" class="docs-hero">
-          <p class="eyebrow">Transactional Email API</p>
-          <h1>Send product email without the campaign machinery.</h1>
-          <p class="subhead">
-            Linje handles magic links, receipts, password resets, invites, and alerts. It keeps
-            retries, bounces, delivery events, and timelines visible when you need to debug.
-          </p>
-        </section>
-
-        <section id="request" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Send</p>
-            <h2>Use <code>POST /v1/messages</code>.</h2>
-          </div>
-          <pre><code>curl -fsS \
-  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
-  -H "content-type: application/json" \
-  -d '{
-    "idempotency-key":"welcome-user-123",
-    "from":"orders@tx.example.com",
-    "to":["person@example.net"],
-    "subject":"Welcome",
-    "text":"Welcome to Example.",
-    "html":"&lt;p&gt;Welcome to Example.&lt;/p&gt;"
-  }' \
+    <main class="landing-shell">
+      <section id="overview" class="landing-section product-intro">
+        <h1>Send transaksjonell e-post</h1>
+        <p class="subhead">Send kvitteringer og innloggingslenker fra eget domene.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_transactional-email-api_hero_start" data-event="linje.signup_started">Kom i gang gratis</a>
+          <a class="button button-ghost" href="/docs/">Les dokumentasjonen</a>
+        </div>
+      </section>
+      <nav class="product-nav" aria-label="På denne siden">
+        <a href="#request">API-kall</a>
+        <a href="#semantics">Leveringsstatus</a>
+        <a href="#events">Webhooks</a>
+        <a href="#replies">Kundesvar</a>
+        <a href="#start">Kom i gang</a>
+      </nav>
+      <section id="request" class="landing-section product-section">
+        <h2>Send fra ditt eget domene</h2>
+        <div class="product-content">
+          <p>Verifiser avsenderdomenet i portalen og send med prosjektets API-nøkkel.</p>
+          <pre class="landing-code"><code>curl -fsS \
+  -H &quot;Authorization: Bearer $LINJE_PROJECT_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;idempotency-key&quot;: &quot;velkommen-bruker-123&quot;,
+    &quot;from&quot;: &quot;ordre@tx.eksempel.no&quot;,
+    &quot;to&quot;: [&quot;kunde@eksempel.no&quot;],
+    &quot;subject&quot;: &quot;Velkommen&quot;,
+    &quot;text&quot;: &quot;Kontoen din er klar.&quot;
+  }&#x27; \
   https://api.linje.systems/v1/messages</code></pre>
-        </section>
-
-        <section id="semantics" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Semantics</p>
-            <h2>Linje separates accepted, delivered, bounced, and dead.</h2>
-          </div>
-          <div class="docs-table" role="table" aria-label="Message statuses">
-            <div class="docs-row docs-head" role="row">
-              <span role="columnheader">Status</span>
-              <span role="columnheader">Meaning</span>
-              <span role="columnheader">Use</span>
-            </div>
-            <div class="docs-row" role="row">
-              <strong role="cell">accepted</strong>
-              <span role="cell">The configured transport accepted the message.</span>
-              <span role="cell">Safe handoff, not inbox placement.</span>
-            </div>
-            <div class="docs-row" role="row">
-              <strong role="cell">delivered</strong>
-              <span role="cell">The remote MX accepted the message.</span>
-              <span role="cell">Requires Postfix log ingestion.</span>
-            </div>
-            <div class="docs-row" role="row">
-              <strong role="cell">bounced</strong>
-              <span role="cell">A correlated hard-bounce DSN was ingested.</span>
-              <span role="cell">Suppression should apply.</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="events" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Events</p>
-            <h2>Send status changes to your application.</h2>
-          </div>
-          <p>
-            Projects can receive outbound event webhooks for accepted, delivered, bounced, and dead
-            messages. Webhook delivery is signed, retryable, and replayable.
-          </p>
-        </section>
-
-        <section id="replies" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Make it replyable</p>
-            <h2>Send a Reply-To that points back to your application object.</h2>
-          </div>
-          <p>
-            Generate an opaque address for an order, ticket, invoice, or other object and use it as
-            the outbound message's Reply-To. When the recipient replies, Linje delivers the email
-            and your immutable metadata to a signed inbox webhook.
-          </p>
-          <p><a href="../reply-by-email-api/">Read the reply-by-email guide.</a></p>
-        </section>
-
-        <section id="start" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Next step</p>
-            <h2>Send the product email your application already needs.</h2>
-          </div>
-          <p>
-            <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_transactional_start" data-event="linje.signup_started"
-              >Send your first transactional email</a
-            >
-            <a class="button button-ghost" href="../docs/" data-track="cta_transactional_docs"
-              >Read the API docs</a
-            >
-          </p>
-        </section>
-      </article>
+        </div>
+      </section>
+      <section id="semantics" class="landing-section product-section">
+        <h2>Følg leveringen</h2>
+        <div class="product-content">
+          <dl class="product-facts">
+            <dt><code>accepted</code></dt><dd>Linjes e-posttransport har tatt imot meldingen.</dd>
+            <dt><code>delivered</code></dt><dd>Mottakerens e-postserver har tatt imot meldingen. Plassering i innboksen avgjøres av mottakeren.</dd>
+            <dt><code>bounced</code></dt><dd>Linje har mottatt en permanent returmelding.</dd>
+            <dt><code>dead</code></dt><dd>Linje har avsluttet leveringsforsøkene etter en feil.</dd>
+          </dl>
+        </div>
+      </section>
+      <section id="events" class="landing-section product-section">
+        <h2>Få beskjed når status endres</h2>
+        <div class="product-content">
+          <p>Linje sender signerte hendelser til prosjektets webhook. Portalen viser leveringsforsøk og lar deg spille av hendelser på nytt.</p>
+        </div>
+      </section>
+      <section id="replies" class="landing-section product-section">
+        <h2>Ta imot kundens svar</h2>
+        <div class="product-content">
+          <p>Legg en egen <code>Reply-To</code>-adresse på hver ordre eller sak. Svaret kommer tilbake med konteksten appen din trenger.</p>
+          <a href="/reply-by-email-api/">Slik kobler du svaret til riktig sak</a>
+        </div>
+      </section>
+      <section id="start" class="landing-section landing-start">
+        <h2>Send din første e-post</h2>
+        <p>Opprett et prosjekt og hent API-nøkkelen i portalen.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_transactional_start" data-event="linje.signup_started">Kom i gang gratis</a>
+          <a class="button button-ghost" href="/docs/" data-track="cta_transactional_docs">Les dokumentasjonen</a>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer docs-footer">
-      <p>Linje</p>
-      <div>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-webhook/">Inbound webhooks</a>
-        <a href="../email-to-webhook/">Email to webhook</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/">Linje</a>
+        <p>Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <div class="footer-column">
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/inbound-email-webhook/">Innkommende webhooks</a>
+        <a href="/email-to-webhook/">E-post til webhook</a>
+        <a href="/privacy.html">Personvern</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_signal_sign_in">Logg inn</a>
+      </div>
+      <div class="footer-column">
+        <a href="/inbound-email-for-amazon-ses/">Motta svar med Amazon SES</a>
+        <a href="/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/resend-inbound-email-alternative/">Svar med Resend</a>
+      </div>
     </footer>
-    <script src="../site-config.js"></script>
-    <script src="../app.js"></script>
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

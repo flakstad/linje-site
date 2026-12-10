@@ -1,150 +1,108 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pricing | Linje</title>
-    <meta
-      name="description"
-      content="Use Linje free during preview. Paid plans start at $5 per month for transactional email, inbound webhooks, and reply routing."
-    />
-    <meta property="og:title" content="Pricing | Linje" />
-    <meta property="og:description" content="Free during preview. Paid plans start at $5 per month." />
+    <title>Priser for Linje | Linje</title>
+    <meta name="description" content="Se priser og meldingsgrenser for sending, mottak og svar. Du kan bruke Linje gratis nå." />
+    <meta property="og:title" content="Priser for Linje | Linje" />
+    <meta property="og:description" content="Se priser og meldingsgrenser for sending, mottak og svar. Du kan bruke Linje gratis nå." />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/pricing/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/pricing/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/pricing/" />
     <link rel="canonical" href="https://linje.systems/pricing/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="../docs/docs.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body class="docs-page" data-surface="pricing">
-    <div class="signal-grid" aria-hidden="true"></div>
-    <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+  <body class="landing-page" data-surface="pricing">
+    <header class="concept-bar">
+      <a class="brand" href="/" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/" aria-current="page">Priser</a>
+        <a href="/en/pricing/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
-    <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Pricing</p>
-        <a href="#plans">Plans</a>
-        <a href="#messages">Messages</a>
-        <a href="#access">Access</a>
-      </aside>
-
-      <article class="docs-main">
-        <section id="plans" class="docs-hero">
-          <p class="eyebrow">Pricing</p>
-          <h1>Free during preview. Paid plans start at $5/month.</h1>
-          <p class="subhead">
-            No card required during preview. Afterward, choose the plan that fits your monthly usage.
-          </p>
-
-          <div class="pricing-table" aria-label="Pricing after preview">
-            <div class="pricing-row pricing-head">
-              <span>Plan</span>
-              <span>Messages / month</span>
-              <span>Price</span>
-            </div>
-            <div class="pricing-row">
-              <strong>Free</strong>
-              <span>500</span>
-              <span>$0</span>
-            </div>
-            <div class="pricing-row">
-              <strong>Growth</strong>
-              <span>5,000</span>
-              <span>$5/month</span>
-            </div>
-            <div class="pricing-row">
-              <strong>Scale</strong>
-              <span>50,000</span>
-              <span>$25/month</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="messages" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Counting</p>
-            <h2>Messages are counted in both directions.</h2>
-          </div>
-          <div class="inline-notes">
-            <div class="note">
-              <strong>Outbound</strong>
-              <p>Each recipient delivery submitted through Linje counts as one message.</p>
-            </div>
-            <div class="note">
-              <strong>Inbound</strong>
-              <p>Each inbound email Linje accepts and stores counts as one message.</p>
-            </div>
-            <div class="note">
-              <strong>Webhooks and replay</strong>
-              <p>Delivery attempts, retries, and replay do not count as additional messages.</p>
-            </div>
-            <div class="note">
-              <strong>Reply routes</strong>
-              <p>
-                Creating and keeping reply addresses does not consume message usage. A customer's
-                reply counts once when Linje accepts it as an inbound message.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="access" class="docs-section">
-          <div class="section-heading">
-            <p class="eyebrow">Start</p>
-            <h2>Create an account and integrate immediately.</h2>
-          </div>
-          <p>
-            Project, inbox, reply-route, and message limits protect the shared preview. Billing is
-            not active during preview; every preview account remains free until the plans above
-            become available.
-          </p>
-          <p>
-            <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_pricing_start_free" data-event="linje.signup_started"
-              >Start free</a
-            >
-            <a class="button button-ghost" href="https://api.linje.systems/portal/login" data-track="cta_pricing_sign_in"
-              >Sign in</a
-            >
-          </p>
-        </section>
-      </article>
+    <main class="landing-shell">
+      <section id="overview" class="landing-section product-intro">
+        <h1>Priser</h1>
+        <p class="subhead">Prøv utsending, mottak og svarruting uten betalingskort.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_pricing_hero_start" data-event="linje.signup_started">Kom i gang gratis</a>
+          <a class="button button-ghost" href="#plans">Se abonnementene</a>
+        </div>
+      </section>
+      <nav class="product-nav" aria-label="På denne siden">
+        <a href="#plans">Abonnement</a>
+        <a href="#messages">Forbruk</a>
+        <a href="#access">Tilgang</a>
+      </nav>
+      <section id="plans" class="landing-section product-section">
+        <h2>Abonnement</h2>
+        <div class="product-content">
+          <p>Prisene gjelder når abonnementene åpner for kjøp.</p>
+          <table class="product-table">
+            <thead><tr><th scope="col">Abonnement</th><th scope="col">Meldinger per måned</th><th scope="col">Pris per måned</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gratis</th><td>100</td><td>0 USD</td></tr>
+              <tr><th scope="row">Vekst</th><td>5 000</td><td>5 USD</td></tr>
+              <tr><th scope="row">Skala</th><td>50 000</td><td>25 USD</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="messages" class="landing-section product-section">
+        <h2>Slik telles meldingene</h2>
+        <div class="product-content">
+          <dl class="product-facts">
+            <dt>Sending</dt><dd>Én melding per mottaker du sender til.</dd>
+            <dt>Mottak</dt><dd>Én melding per e-post Linje tar imot og lagrer, inkludert svar.</dd>
+            <dt>Webhooks og svaradresser</dt><dd>Nye leveringsforsøk, avspilling og opprettelse av svaradresser er inkludert uten ekstra meldingsforbruk.</dd>
+          </dl>
+        </div>
+      </section>
+      <section id="access" class="landing-section landing-start">
+        <h2>Prøv Linje med appen din</h2>
+        <p>Opprett et prosjekt og test API-et med egne meldinger.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_pricing_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+          <a class="button button-ghost" href="https://api.linje.systems/portal/login" data-track="cta_pricing_sign_in">Logg inn</a>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer docs-footer">
-      <p>Linje</p>
-      <div>
-        <a href="../docs/">Docs</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-webhook/">Inbound webhooks</a>
-        <a href="../email-to-webhook/">Email to webhook</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/">Linje</a>
+        <p>Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <div class="footer-column">
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/inbound-email-webhook/">Innkommende webhooks</a>
+        <a href="/email-to-webhook/">E-post til webhook</a>
+        <a href="/privacy.html">Personvern</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_signal_sign_in">Logg inn</a>
+      </div>
+      <div class="footer-column">
+        <a href="/inbound-email-for-amazon-ses/">Motta svar med Amazon SES</a>
+        <a href="/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/resend-inbound-email-alternative/">Svar med Resend</a>
+      </div>
     </footer>
-    <script src="../site-config.js"></script>
-    <script src="../app.js"></script>
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

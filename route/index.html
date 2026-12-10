@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,16 +7,17 @@
     <meta http-equiv="refresh" content="0; url=../" />
     <link rel="canonical" href="https://linje.systems/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Linje | Poster</title>
+    <title>Linje | Plakat</title>
     <meta
       name="description"
-      content="Concept 02 for Linje: a poster-style landing page built around two simple promises: send transactional email and turn incoming email into webhook events."
+      content="Linje sender transaksjonell e-post og gjør innkommende meldinger om til webhooks."
     />
-    <meta property="og:title" content="Linje | Poster" />
+    <meta property="og:title" content="Linje | Plakat" />
     <meta
       property="og:description"
-      content="Two checks. Send transactional email. Turn incoming email into webhook events. Concept 02."
+      content="Send transaksjonell e-post og motta innkommende meldinger som webhooks."
     />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/route/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,67 +34,66 @@
     <header class="poster-bar">
       <div class="poster-brand">
         <a href="../index.html">Linje</a>
-        <p>Same product, louder format. Still just two lines of business.</p>
+        <p>Send og motta e-post fra appen.</p>
       </div>
-      <nav class="poster-nav" aria-label="Concept variants">
-        <a href="../index.html">01 Signal</a>
-        <a class="is-active" aria-current="page" href="index.html">02 Poster</a>
-        <a href="../thread/index.html">03 Manual</a>
+      <nav class="poster-nav" aria-label="Sidevarianter">
+        <a href="../index.html">Forside</a>
+        <a class="is-active" aria-current="page" href="index.html">Plakat</a>
+        <a href="../thread/index.html">Brukerveiledning</a>
       </nav>
     </header>
 
     <main class="poster-main">
       <section class="poster-stage">
-        <p class="poster-kicker">Concept 02 / Poster</p>
-        <h1>Two checks and you are done.</h1>
+        <p class="poster-kicker">Linje</p>
+        <h1>Send og motta e-post fra appen</h1>
         <p class="poster-intro">
-          Linje is small on purpose. It sends transactional email. It turns incoming email into
-          webhook events.
+          Send transaksjonell e-post og motta innkommende meldinger som webhooks.
         </p>
 
         <div class="poster-badges">
           <article class="badge badge-send">
             <span class="badge-no">01</span>
-            <h2>Send transactional email</h2>
-            <p>POST a message. Let Linje handle queueing, retries, and delivery handoff.</p>
+            <h2>Send transaksjonell e-post</h2>
+            <p>Send meldingen med POST. Linje tar hånd om kø, nye forsøk og levering til mottakerens server.</p>
             <code>POST /v1/messages</code>
           </article>
 
           <article class="badge badge-inbound">
             <span class="badge-no">02</span>
-            <h2>Incoming email becomes a webhook</h2>
-            <p>Create inboxes. Receive signed events when mail comes in.</p>
+            <h2>Motta e-post som webhooks</h2>
+            <p>Opprett innbokser og motta signerte hendelser når e-posten kommer.</p>
             <code>POST /v1/inboxes</code>
           </article>
         </div>
       </section>
 
       <section class="poster-runner">
-        <div>no campaigns</div>
-        <div>no list management</div>
-        <div>no template builder</div>
-        <div>no click tracking</div>
+        <div>Uten kampanjer</div>
+        <div>Uten mottakerlister</div>
+        <div>Uten malbygger</div>
+        <div>Uten klikksporing</div>
       </section>
 
       <section class="poster-boards">
         <article class="board board-send">
-          <p class="poster-kicker">Outgoing</p>
-          <h2>What a send looks like</h2>
+          <p class="poster-kicker">Utgående</p>
+          <h2>Eksempel på utsending</h2>
           <pre><code>{
   "project": "app",
   "from": "no-reply@tx.example.com",
   "to": ["you@example.com"],
-  "subject": "Receipt"
+  "subject": "Kvittering"
 }</code></pre>
         </article>
 
         <article class="board board-inbound">
-          <p class="poster-kicker">Incoming</p>
-          <h2>What a webhook looks like</h2>
+          <p class="poster-kicker">Innkommende</p>
+          <h2>Eksempel på en webhook</h2>
           <pre><code>{
   "from": "user@example.com",
   "to": "support@in.example.com",
-  "subject": "Need help",
+  "subject": "Trenger hjelp",
   "attachments": [...]
 }</code></pre>
         </article>
@@ -101,34 +101,34 @@
 
       <section class="poster-bottom">
         <article class="bottom-copy">
-          <p class="poster-kicker">Simple by design</p>
-          <h2>The small surface area is the selling point.</h2>
+          <p class="poster-kicker">Oppsett</p>
+          <h2>Integrer fra koden din</h2>
           <ul>
-            <li>Easy to explain internally</li>
-            <li>Easy to integrate from code</li>
-            <li>Easy to keep out of ESP creep</li>
+            <li>Opprett et prosjekt</li>
+            <li>Integrer med API-et</li>
+            <li>Følg leveringen</li>
           </ul>
         </article>
 
         <article class="bottom-side">
-          <p class="poster-kicker">Secondary surfaces</p>
+          <p class="poster-kicker">Ressurser</p>
           <ul>
-            <li>Portal for project owners</li>
-            <li>Public docs for developers</li>
-            <li>API remains the source of truth</li>
+            <li>Portal for prosjekteiere</li>
+            <li>Offentlig dokumentasjon for utviklere</li>
+            <li>API-referanse</li>
           </ul>
         </article>
       </section>
 
       <section id="signup" class="poster-ticket">
         <div class="ticket-header">
-          <p class="poster-kicker">Self-service preview</p>
-          <h2>Start free with a magic link.</h2>
+          <p class="poster-kicker">Prøveperiode</p>
+          <h2>Kom i gang gratis med en innloggingslenke</h2>
         </div>
 
         <div class="ticket-closed">
           <p>
-            Create a project and API token without an access request. Preview limits apply.
+            Opprett et prosjekt og en API-nøkkel direkte. Meldingskvoten for prøveperioden gjelder.
           </p>
           <div class="ticket-closed-actions">
             <a
@@ -136,10 +136,10 @@
               href="https://api.linje.systems/portal/login"
               data-track="cta_poster_start"
               data-event="linje.signup_started"
-              >Start free</a
+              >Kom i gang gratis</a
             >
             <a class="poster-button poster-button-secondary" href="../docs/index.html" data-track="cta_poster_docs"
-              >Read docs</a
+              >Les dokumentasjonen</a
             >
           </div>
         </div>
@@ -147,11 +147,11 @@
     </main>
 
     <footer class="poster-footer">
-      <p>Concept 02: same message, much louder layout.</p>
+      <p>Linje</p>
       <div>
-        <a href="../index.html">Concept 01</a>
-        <a href="../thread/index.html">Concept 03</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../index.html">Forside</a>
+        <a href="../thread/index.html">Brukerveiledning</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
     </footer>
 

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Email to Webhook | Linje</title>
+    <meta
+      name="description"
+      content="Turn incoming email into signed webhooks for support replies, customer-specific addresses, application events, and attachment intake."
+    />
+    <meta property="og:title" content="Email to Webhook | Linje" />
+    <meta property="og:description" content="Give your software an email address and receive messages, replies, and attachments as signed webhooks." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://linje.systems/en/email-to-webhook/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/email-to-webhook/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/email-to-webhook/" />
+    <link rel="canonical" href="https://linje.systems/en/email-to-webhook/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+  <body class="docs-page" data-surface="en-email-to-webhook">
+    <div class="signal-grid" aria-hidden="true"></div>
+    <header class="concept-bar">
+      <a class="brand" href="/en/" aria-label="Linje, home">Linje</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/transactional-email-api/">Sending</a>
+        <a href="/en/inbound-email-api/">Receiving</a>
+        <a href="/en/reply-by-email-api/">Replies</a>
+        <a href="/en/docs/">Docs</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/email-to-webhook/" lang="nb" hreflang="nb">Norsk</a>
+        <a href="https://api.linje.systems/portal/login?lang=en">Sign in</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <aside class="docs-nav">
+        <a href="#overview">Overview</a>
+        <a href="#create">Create inbox</a>
+        <a href="#event">Receive event</a>
+        <a href="#patterns">Patterns</a>
+        <a href="#reliability">Reliability</a>
+        <a href="#boundary">Boundary</a>
+      </aside>
+
+      <article class="docs-main">
+        <section id="overview" class="docs-hero">
+          <h1>Turn incoming email into a webhook</h1>
+          <p class="subhead">
+            Linje receives mail for provisioned inboxes, stores the raw message and attachments,
+            then posts a signed event to your application.
+          </p>
+        </section>
+
+        <section id="create" class="docs-section">
+          <p>
+            Want to run the whole flow? Use the
+            <a href="/en/guides/receive-email-nodejs/">Node.js email-to-webhook tutorial</a>
+            for verified delivery, durable storage, and attachment downloads.
+          </p>
+          <div class="section-heading">
+            <h2>Give your application an email address.</h2>
+          </div>
+          <pre><code>curl -fsS \
+  -X POST \
+  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{
+    "id":"documents",
+    "webhook-url":"https://app.example.com/linje/inbound"
+  }' \
+  https://api.linje.systems/v1/inboxes</code></pre>
+          <p>
+            Send mail directly to the provisioned inbox or forward an existing address into it.
+          </p>
+        </section>
+
+        <section id="event" class="docs-section">
+          <div class="section-heading">
+            <h2>Receive parsed email and stable artifacts.</h2>
+          </div>
+          <pre><code>POST https://app.example.com/linje/inbound
+x-linje-inbound-id: ...
+x-linje-delivery-id: ...
+x-linje-timestamp: ...
+x-linje-signature: sha256=...
+
+{
+  "schema":"linje.inbound-email.v1",
+  "event-id":"...",
+  "inbound-id":"...",
+  "inbox-id":"documents",
+  "email": {
+    "from":[{"email":"customer@example.com"}],
+    "subject":"Requested files"
+  },
+  "content":{"text":"Attached."},
+  "attachments":[{"download":{"url":"https://api.linje.systems/..."}}]
+}</code></pre>
+        </section>
+
+        <section id="patterns" class="docs-section">
+          <div class="section-heading">
+            <h2>Use inboxes where email crosses into product logic.</h2>
+          </div>
+          <div class="inline-notes">
+            <div class="note">
+              <strong>Replies</strong>
+              <p>
+                <a href="/en/reply-by-email-api/">Generate opaque Reply-To addresses</a> that carry
+                caller metadata back into your app.
+              </p>
+            </div>
+            <div class="note">
+              <strong>Support intake</strong>
+              <p>Turn support addresses into durable webhook events.</p>
+            </div>
+            <div class="note">
+              <strong>Attachments</strong>
+              <p>Receive documents, screenshots, invoices, and evidence files.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="reliability" class="docs-section">
+          <div class="section-heading">
+            <h2>Store first. Sign, retry, inspect, and replay delivery.</h2>
+          </div>
+          <p>
+            Linje stores the raw message and attachments before callback delivery. Webhooks are
+            HMAC-signed and delivered at least once with automatic retry and an inspectable attempt
+            history. Replay redelivers the existing email event instead of creating a new message.
+          </p>
+          <p><a href="/webhook-replay/">Read the webhook replay guide.</a></p>
+        </section>
+
+        <section id="boundary" class="docs-section">
+          <div class="section-heading">
+            <h2>Linje delivers the event. Your app owns the workflow.</h2>
+          </div>
+          <p>
+            Linje does not extract fields, triage support cases, or run rules based on message
+            contents. It delivers stable email artifacts to the system that owns that business
+            logic.
+          </p>
+        </section>
+
+        <section class="docs-section">
+          <div class="section-heading">
+            <h2>Start with inbound email, then add outbound when you need it.</h2>
+          </div>
+          <p>
+            <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_email_webhook_start" data-event="linje.signup_started"
+              >Send an email to your webhook</a
+            >
+            <a class="button button-ghost" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_email_webhook_sign_in"
+              >Sign in</a
+            >
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/en/">Linje</a>
+        <p>Flakstad Software AS<br />Org. no. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      </div>
+      <div class="footer-column">
+        <a href="/en/docs/">Documentation</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/inbound-email-webhook/">Inbound email webhooks</a>
+        <a href="/en/webhook-replay/">Webhook replay</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/en/privacy.html">Privacy</a>
+      </div>
+      <div class="footer-column">
+        <a href="/en/inbound-email-for-amazon-ses/">Replies with Amazon SES</a>
+        <a href="/en/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/en/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/en/resend-inbound-email-alternative/">Replies with Resend</a>
+      </div>
+    </footer>
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

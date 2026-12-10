@@ -27,6 +27,7 @@ parser = argparse.ArgumentParser(
     description="Follow rendered guides against an isolated real Linje engine. Requires Node 24, Clojure, curl and unzip."
 )
 parser.add_argument("--linje-source", type=Path, required=True)
+parser.add_argument("--language", choices=["nb", "en"], default="nb")
 args = parser.parse_args()
 source = args.linje_source.resolve()
 workspace = tempfile.TemporaryDirectory(prefix="linje-guide-integration-")
@@ -141,8 +142,9 @@ class Blocks(HTMLParser):
             self.blocks.setdefault(self.section, []).append("".join(self.text))
 
 
-a = Blocks(site / "guides/receive-email-nodejs/index.html").blocks
-reply_guide = Blocks(site / "guides/reply-to-email-object/index.html")
+guide_root = site / "en" if args.language == "en" else site
+a = Blocks(guide_root / "guides/receive-email-nodejs/index.html").blocks
+reply_guide = Blocks(guide_root / "guides/reply-to-email-object/index.html")
 b = reply_guide.blocks
 assert reply_guide.sections.index("acceptance") < reply_guide.sections.index(
     "lifecycle"

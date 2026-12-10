@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Linje | Privacy</title>
-    <meta name="description" content="How Linje handles account information, acquisition attribution, and public-site analytics." />
+    <title>Personvern | Linje</title>
+    <meta name="description" content="Slik håndterer Linje kontoinformasjon, hvor besøk kommer fra og analyse av nettstedet." />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/privacy.html" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/privacy.html" />
     <link rel="canonical" href="https://linje.systems/privacy.html" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,60 +19,50 @@
   </head>
   <body class="legal-page" data-surface="privacy">
     <header class="concept-bar docs-bar">
-      <a class="brand" href="index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="index.html">Home</a>
-        <a href="docs/">Docs</a>
-        <a href="inbound-email-api/">Inbound email</a>
-        <a href="reply-by-email-api/">Replies</a>
-        <a href="pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+      <a class="brand" href="index.html" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/privacy.html" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
     <main class="legal-shell">
-      <p class="eyebrow">Privacy</p>
-      <h1>Account and analytics data stay narrowly scoped.</h1>
+      <h1>Slik håndterer Linje kontoinformasjon og besøksdata</h1>
       <p>
-        Linje uses your account email to deliver magic links and operate your portal account. It is
-        not included in PostHog events.
+        Linje bruker e-postadressen din til å sende innloggingslenker og administrere kontoen din i portalen. E-postadressen inngår ikke i PostHog-hendelser.
       </p>
       <p>
-        When analytics are configured, the public site records page views, the market surface that
-        led to the visit, campaign parameters, and explicit call-to-action clicks. Session replay
-        and automatic interaction capture are disabled. Query strings are removed from captured
-        page and referrer URLs, IP addresses are discarded, and Linje does not send email
-        addresses, message contents, attachment names, or application metadata to public-site
-        analytics.
+        Når analyse er konfigurert, registrerer nettstedet sidevisninger, hvilken side som førte til besøket, kampanjeparametere og klikk på utvalgte handlingsknapper. Vi tar ikke opptak av økter eller registrerer interaksjoner automatisk. Vi fjerner søkeparametere fra registrerte side- og henvisningsadresser og forkaster IP-adresser. E-postadresser, meldingsinnhold, vedleggsnavn og metadata fra appen sendes ikke til analysen av nettstedet.
       </p>
       <p>
-        PostHog runs in cookieless mode. The first market surface and campaign are kept in the
-        browser-tab session and passed to signup as bounded first-touch attribution. Product events
-        use opaque identifiers and never include customer email content or application metadata.
-        Google Search Console provides aggregate search-query and page-performance data for the
-        site.
+        PostHog kjører uten informasjonskapsler. Nettleserfanen beholder informasjon om den første siden og kampanjen, og registreringen får et begrenset sett data om det første besøket. Produkthendelser bruker ugjennomsiktige identifikatorer og inneholder aldri e-postinnhold eller metadata fra kundens app. Google Search Console leverer samlet statistikk om søk og nettsidens synlighet.
       </p>
       <p>
-        To request removal of account or analytics data, email
+        For å be om at konto- eller analysedata slettes, send e-post til
         <a href="mailto:hello@linje.systems">hello@linje.systems</a>.
       </p>
       <div class="legal-actions">
-        <a href="index.html">Home</a>
-        <a href="docs/index.html">Docs</a>
-        <a href="pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+        <a href="index.html">Forside</a>
+        <a href="docs/index.html">Dokumentasjon</a>
+        <a href="pricing/">Priser</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
       </div>
     </main>
     <footer class="site-footer">
       <p>Linje</p>
       <div>
-        <a href="index.html">Home</a>
-        <a href="docs/">Docs</a>
-        <a href="pricing/">Pricing</a>
+        <a href="index.html">Forside</a>
+        <a href="docs/">Dokumentasjon</a>
+        <a href="pricing/">Priser</a>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
     </footer>
     <script src="site-config.js"></script>
     <script src="app.js"></script>

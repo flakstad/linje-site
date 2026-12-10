@@ -1,21 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mailgun Inbound Email Alternative for Reply Routing | Linje</title>
+    <title>Svarruter som alternativ til Mailgun Routes | Linje</title>
     <meta
       name="description"
-      content="Keep Mailgun for sending. Compare Mailgun Routes and Forwards with Linje reply routes for per-object metadata, lifecycle, signed JSON delivery, and replay."
+      content="Behold Mailgun til sending. Sammenlign Mailgun Routes og Forwards med svarruter i Linje for faste metadata, signert JSON og ny avspilling."
     />
-    <meta property="og:title" content="Mailgun Inbound Email Alternative for Reply Routing | Linje" />
+    <meta property="og:title" content="Svarruter som alternativ til Mailgun Routes | Linje" />
     <meta
       property="og:description"
-      content="Keep Mailgun outbound. Make every reply address a managed application resource."
+      content="Behold Mailgun til sending og gi hvert kundesvar kontekst med en unik svaradresse."
     />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/mailgun-inbound-email-alternative/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/mailgun-inbound-email-alternative/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/mailgun-inbound-email-alternative/" />
     <link rel="canonical" href="https://linje.systems/mailgun-inbound-email-alternative/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,111 +33,101 @@
   <body class="docs-page" data-surface="mailgun-inbound-email-alternative">
     <div class="signal-grid" aria-hidden="true"></div>
     <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+      <a class="brand" href="../index.html" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/mailgun-inbound-email-alternative/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
     <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Mailgun</p>
-        <a href="#overview">Overview</a>
-        <a href="#models">Routing models</a>
-        <a href="#comparison">Compare</a>
-        <a href="#route">Create route</a>
-        <a href="#send">Keep Mailgun</a>
-        <a href="#choose">When to choose</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#start">Start</a>
+      <aside class="docs-nav" aria-label="På denne siden">
+        <a href="#overview">Oversikt</a>
+        <a href="#models">Rutemodeller</a>
+        <a href="#comparison">Sammenlign</a>
+        <a href="#route">Opprett svarrute</a>
+        <a href="#send">Bruk med Mailgun</a>
+        <a href="#choose">Velg løsning</a>
+        <a href="#pricing">Priser</a>
+        <a href="#start">Kom i gang</a>
       </aside>
 
       <article class="docs-main">
         <section id="overview" class="docs-hero">
-          <p class="eyebrow">Mailgun inbound email alternative</p>
-          <h1>Keep Mailgun for sending. Make each reply address an application resource.</h1>
+          <h1>Behold utsendingen i Mailgun, og knytt svar til riktig sak</h1>
           <p class="subhead">
-            Mailgun provides flexible inbound Routes and a scalable Forwards API. Linje is narrower:
-            it gives each application object an opaque reply address with immutable metadata,
-            explicit lifecycle, and an inspectable webhook delivery history.
+            Mailgun tilbyr fleksible mottaksregler i Routes og videresending via Forwards API. Med Linje får hver ordre eller sak en unik svaradresse med faste metadata, egen utløpstid og en leveringshistorikk du kan følge.
           </p>
         </section>
 
         <section id="models" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Mailgun already does inbound</p>
-            <h2>The question is which routing model your application needs.</h2>
+            <h2>Velg ruting etter oppgaven appen skal løse</h2>
           </div>
           <p>
-            Mailgun Routes combine filters with <code>forward()</code>, <code>store()</code>, and
-            <code>stop()</code> actions. Its newer Forwards API matches recipient patterns and sends
-            messages to email addresses, URLs, or temporary storage. Both are useful when the
-            routing rule itself is the product primitive.
+            Mailgun Routes kombinerer filtre med handlingene <code>forward()</code>, <code>store()</code>og
+            <code>stop()</code> . Forwards API matcher mønstre i mottakeradresser og sender meldingene videre til e-postadresser, URL-er eller midlertidig lagring. Begge er aktuelle når du selv vil definere rutereglene.
           </p>
           <p>
-            Linje uses a different primitive: a project-scoped route representing one order,
-            ticket, claim, case, or other application object. The callback contains the immutable
-            metadata supplied when that route was created.
+            I Linje representerer en svarrute én ordre, supportsak, reklamasjon eller et annet objekt i prosjektet. Webhooken leverer metadataene du oppga da ruten ble opprettet.
           </p>
           <p>
             <a href="https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/routes"
-              >Read the official Mailgun Routes documentation.</a
+              >Les Mailguns dokumentasjon om Routes.</a
             >
             <a href="https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/forwards"
-              >Read the official Mailgun Forwards documentation.</a
+              >Les Mailguns dokumentasjon om Forwards.</a
             >
           </p>
         </section>
 
         <section id="comparison" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">A narrower boundary</p>
-            <h2>Use Linje when correlation and lifecycle are the core job.</h2>
+            <h2>Sammenlign kobling til saker og levetid</h2>
           </div>
-          <div class="docs-table" role="table" aria-label="Mailgun inbound routing and Linje reply route comparison">
+          <div class="docs-table" role="table" aria-label="Sammenligning av Mailguns mottaksregler og Linjes svarruter">
             <div class="docs-row docs-head" role="row">
-              <span role="columnheader">Concern</span>
-              <span role="columnheader">Mailgun inbound</span>
-              <span role="columnheader">Linje reply route</span>
+              <span role="columnheader">Tema</span>
+              <span role="columnheader">Mottak i Mailgun</span>
+              <span role="columnheader">Svarrute i Linje</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Matching</span>
-              <span role="cell">Route expressions, headers, catch-all filters, or forward patterns</span>
-              <span role="cell">One opaque generated address for one application object</span>
+              <span role="cell">Treff</span>
+              <span role="cell">Ruteuttrykk, headere, oppsamlingsregler eller videresendingsmønstre</span>
+              <span role="cell">Én unik svaradresse per objekt i appen</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Application context</span>
-              <span role="cell">Your application maps the matched recipient or captured value</span>
-              <span role="cell">Immutable caller metadata travels with the inbound event</span>
+              <span role="cell">Metadata fra appen</span>
+              <span role="cell">Appen kobler mottakeradressen eller verdien fra filteret til saken</span>
+              <span role="cell">Faste metadata fra appen følger med i webhooken</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Inbound payload</span>
-              <span role="cell">URL-encoded or multipart form fields, with raw MIME available</span>
-              <span role="cell">Versioned JSON plus attachment download references</span>
+              <span role="cell">Innhold i webhooken</span>
+              <span role="cell">URL-kodede felter eller multipart-felter, med tilgang til rå MIME</span>
+              <span role="cell">Versjonert JSON og nedlastingsreferanser for vedlegg</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Delivery</span>
-              <span role="cell">Signed request, automatic retries, optional temporary storage</span>
-              <span role="cell">Signed delivery, stored artifact, attempt history, and manual replay</span>
+              <span role="cell">Levering</span>
+              <span role="cell">Signert forespørsel, automatiske nye forsøk og valgfri midlertidig lagring</span>
+              <span role="cell">Signert levering, lagret melding, forsøkshistorikk og manuell avspilling</span>
             </div>
             <div class="docs-row" role="row">
-              <span role="cell">Lifecycle</span>
-              <span role="cell">Manage the route or forward rule and your mapping state</span>
-              <span role="cell">Expire, disable, enable, and list reply-route resources</span>
+              <span role="cell">Levetid</span>
+              <span role="cell">Administrer ruteregelen og appens kobling</span>
+              <span role="cell">Sett utløpstid, deaktiver, aktiver eller list svarruter</span>
             </div>
           </div>
         </section>
 
         <section id="route" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Application context</p>
-            <h2>Create the address when you create the conversation.</h2>
+            <h2>Opprett svaradressen sammen med saken</h2>
           </div>
           <pre><code>curl -fsS \
   -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
@@ -163,8 +156,7 @@
 
         <section id="send" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">No outbound migration</p>
-            <h2>Keep the Mailgun send path unchanged.</h2>
+            <h2>Bruk Mailgun til å sende e-posten</h2>
           </div>
           <pre><code>curl --user "api:$MAILGUN_API_KEY" \
   https://api.mailgun.net/v3/mg.example.com/messages \
@@ -174,59 +166,51 @@
   -F subject='Claim claim_123' \
   -F text='Reply with the requested document.'</code></pre>
           <p>
-            Mailgun continues to send the message. Linje receives only the reply and delivers a
-            signed JSON event containing <code>claim_id</code> and <code>customer_id</code> to your
-            application.
+            Mailgun sender meldingen. Når kunden svarer, leverer Linje en signert JSON-hendelse med <code>claim_id</code> og <code>customer_id</code> til appen din.
           </p>
         </section>
 
         <section id="choose" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Decision guide</p>
-            <h2>Routes, Forwards, or reply routes?</h2>
+            <h2>Når passer Routes, Forwards og svarruter?</h2>
           </div>
           <div class="inline-notes">
             <div class="note">
-              <strong>Use Mailgun Routes</strong>
-              <p>You need expression-based filters and multi-action inbound processing.</p>
+              <strong>Mailgun Routes</strong>
+              <p>For uttrykksbaserte filtre og mottak med flere handlinger.</p>
             </div>
             <div class="note">
-              <strong>Use Mailgun Forwards</strong>
-              <p>You need scalable recipient-pattern forwarding without complex conditional logic.</p>
+              <strong>Mailgun Forwards</strong>
+              <p>For videresending basert på mottakermønstre i større skala.</p>
             </div>
             <div class="note">
-              <strong>Use Linje reply routes</strong>
-              <p>You need each address to carry managed object context and its own lifecycle.</p>
+              <strong>Linje-svarruter</strong>
+              <p>For svaradresser med metadata per sak og styring av utløpstid.</p>
             </div>
           </div>
-          <p><a href="../reply-by-email-api/">See the event payload and complete route lifecycle.</a></p>
+          <p><a href="../reply-by-email-api/">Se innholdet i webhooken og hvordan du styrer svarruten.</a></p>
         </section>
 
         <section id="pricing" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Pricing</p>
-            <h2>Free during preview. Paid plans start at $5/month.</h2>
+            <h2>Prøv svarflyten gratis</h2>
           </div>
           <p>
-            Create an account and test the complete reply flow without entering payment details.
-            Creating and keeping reply routes does not consume message usage. Each customer reply
-            counts once when Linje accepts it; webhook retries and replay are included. After
-            preview, choose 500 messages free, 5,000 for $5/month, or 50,000 for $25/month.
+            Opprett en konto og test svarflyten uten å legge inn betalingsinformasjon. Hvert kundesvar teller én gang når Linje tar imot meldingen. Svarruter, nye webhook-forsøk og ny avspilling bruker ingen ekstra meldinger.
           </p>
-          <p><a href="../pricing/" data-track="cta_mailgun_pricing">See pricing and usage details.</a></p>
+          <p><a href="../pricing/" data-track="cta_mailgun_pricing">Se priser og hva som teller som bruk.</a></p>
         </section>
 
         <section id="start" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Self-service quickstart</p>
-            <h2>Add correlated replies to one Mailgun email flow.</h2>
+            <h2>Prøv å motta svar på én e-post fra Mailgun</h2>
           </div>
-          <p>Keep the existing send, set one Linje route as <code>Reply-To</code>, and process the reply using the returned metadata.</p>
+          <p>Behold utsendingen og bruk en Linje-adresse i <code>Reply-To</code>. Behandle svaret ved hjelp av metadataene i webhooken.</p>
           <p>
             <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_mailgun_reply_start" data-event="linje.signup_started"
-              >Add replies to a Mailgun flow</a
+              >Motta svar på e-post fra Mailgun</a
             >
-            <a class="button button-ghost" href="../docs/" data-track="cta_mailgun_docs">Read the API docs</a>
+            <a class="button button-ghost" href="../docs/" data-track="cta_mailgun_docs">Les API-dokumentasjonen</a>
           </p>
         </section>
       </article>
@@ -235,17 +219,17 @@
     <footer class="site-footer docs-footer">
       <p>Linje</p>
       <div>
-        <a href="../docs/">Docs</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-api/">Inbound email API</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../docs/">Dokumentasjon</a>
+        <a href="../transactional-email-api/">Transaksjonell e-post</a>
+        <a href="../inbound-email-api/">API for innkommende e-post</a>
+        <a href="../reply-by-email-api/">Svar på e-post</a>
+        <a href="../webhook-replay/">Spill av på nytt</a>
+        <a href="../pricing/">Priser</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
     </footer>
     <script src="../site-config.js"></script>
     <script src="../app.js"></script>

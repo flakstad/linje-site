@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · Linje documentation · existing palette */
+/* Critique: give code and tables space, with section links at the side. */
 .docs-page .concept-bar,
 .docs-shell,
 .docs-footer {
@@ -33,13 +35,17 @@
   top: 1rem;
   display: grid;
   gap: 0.45rem;
-  padding-top: 2.5rem;
 }
 
 .docs-nav a {
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: none;
   font-size: 0.95rem;
+}
+
+.docs-main :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .docs-main {
@@ -49,11 +55,15 @@
 .docs-hero,
 .docs-section {
   border-top: 1px solid var(--line);
-  padding: clamp(3.2rem, 6vw, 5.5rem) 0;
+  padding: clamp(2.2rem, 5vw, 3.8rem) 0;
+  scroll-margin-top: 1.2rem;
 }
 
 .docs-hero h1 {
-  max-width: 13ch;
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .docs-summary {
@@ -72,10 +82,8 @@
   display: block;
   margin-bottom: 0.45rem;
   color: var(--muted);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
 }
 
 .section-heading {
@@ -108,15 +116,13 @@
   border-bottom: 1px solid var(--line);
 }
 
-.docs-table[aria-label="Outbound event types"] .docs-row {
+.docs-table-events .docs-row {
   grid-template-columns: minmax(180px, 0.9fr) minmax(260px, 1.1fr);
 }
 
 .docs-head {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
 }
 
 .docs-row strong,
@@ -179,8 +185,9 @@
 
   .docs-nav {
     position: static;
-    grid-auto-flow: column;
-    overflow: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     padding-top: 0;
   }
 
@@ -199,7 +206,7 @@
   }
 
   .docs-row,
-  .docs-table[aria-label="Outbound event types"] .docs-row {
+  .docs-table-events .docs-row {
     grid-template-columns: 1fr;
     gap: 0.3rem;
   }

@@ -51,4 +51,55 @@
   <url>
     <loc>https://linje.systems/pricing/</loc>
   </url>
+  <url>
+    <loc>https://linje.systems/en/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/docs/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/guides/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/guides/receive-email-nodejs/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/guides/reply-to-email-object/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/transactional-email-api/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/inbound-email-api/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/inbound-email-webhook/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/email-to-webhook/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/reply-by-email-api/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/inbound-email-for-amazon-ses/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/sendgrid-inbound-parse-alternative/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/mailgun-inbound-email-alternative/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/resend-inbound-email-alternative/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/webhook-replay/</loc>
+  </url>
+  <url>
+    <loc>https://linje.systems/en/pricing/</loc>
+  </url>
 </urlset>

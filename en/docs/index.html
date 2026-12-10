@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linje Docs | Transactional Email and Inbound Webhooks</title>
+    <meta
+      name="description"
+      content="Linje API docs for transactional email, inbound email webhooks, project setup, and operational inspection."
+    />
+    <meta property="og:title" content="Linje Docs | Transactional Email and Inbound Webhooks" />
+    <meta property="og:description" content="Integrate transactional email, inbound email webhooks, programmable replies, signatures, and replay." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://linje.systems/en/docs/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/docs/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/docs/" />
+    <link rel="canonical" href="https://linje.systems/en/docs/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Oxanium:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/docs/docs.css" />
+  </head>
+  <body class="docs-page" data-surface="en-docs">
+    <div class="signal-grid" aria-hidden="true"></div>
+
+    <header class="concept-bar docs-bar">
+      <a class="brand" href="/en/">Linje</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/en/transactional-email-api/">Sending</a>
+        <a href="/en/inbound-email-api/">Receiving</a>
+        <a href="/en/reply-by-email-api/">Replies</a>
+        <a href="/en/docs/" aria-current="page">Docs</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/docs/" lang="nb" hreflang="nb">Norsk</a>
+        <a href="https://api.linje.systems/portal/login?lang=en">Sign in</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
+      </nav>
+    </header>
+
+    <main class="docs-shell">
+      <aside class="docs-nav">
+        <a href="#overview">Overview</a>
+        <a href="#auth">Auth</a>
+        <a href="#send">Send email</a>
+        <a href="#quickstarts">Quickstarts</a>
+        <a href="#inbound">Inbound email</a>
+        <a href="#replies">Replies</a>
+        <a href="#signatures">Signatures</a>
+        <a href="#projects">Projects</a>
+        <a href="#events">Event webhooks</a>
+        <a href="#boundary">Boundary</a>
+        <a href="#reference">Reference</a>
+      </aside>
+
+      <article class="docs-main">
+        <section id="overview" class="docs-hero">
+          <h1>Transactional email and inbound email webhooks.</h1>
+          <p class="subhead">
+            Linje handles product email in both directions. Your app can send transactional email
+            with one API call, and inbound mail can come back as a signed JSON webhook.
+          </p>
+
+          <div class="docs-summary">
+            <div>
+              <span class="summary-label">Send mail</span>
+              <code>POST /v1/messages</code>
+            </div>
+            <div>
+              <span class="summary-label">Create inbox</span>
+              <code>POST /v1/inboxes</code>
+            </div>
+            <div>
+              <span class="summary-label">Portal setup</span>
+              <code>Portal -&gt; Settings</code>
+            </div>
+          </div>
+        </section>
+
+        <section id="auth" class="docs-section">
+          <div class="section-heading">
+            <h2>Portal access plus two scoped credentials.</h2>
+          </div>
+
+          <div class="docs-table" role="table" aria-label="Authentication model">
+            <div class="docs-row docs-head" role="row">
+              <span role="columnheader">Credential</span>
+              <span role="columnheader">Use</span>
+              <span role="columnheader">Scope</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">Portal session</strong>
+              <span role="cell">Claim sender domains, rotate tokens, configure webhooks, inspect traffic</span>
+              <span role="cell">One account in the UI</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">Project token</strong>
+              <span role="cell">Send mail, inspect messages/events, manage project inboxes</span>
+              <span role="cell">One project</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">Inbox manage token</strong>
+              <span role="cell">Inspect or manage one inbox</span>
+              <span role="cell">One inbox</span>
+            </div>
+          </div>
+          <p>
+            <a class="button button-primary" href="https://api.linje.systems/portal/login?lang=en" data-track="cta_docs_start" data-event="linje.signup_started"
+              >Start free</a
+            >
+          </p>
+        </section>
+
+        <section id="send" class="docs-section">
+          <div class="section-heading">
+            <h2>Use <code>POST /v1/messages</code> for transactional mail.</h2>
+          </div>
+
+          <p>
+            This is the core send endpoint. It is intended for receipts, magic links, password
+            resets, invites, and other product mail.
+          </p>
+
+          <pre><code>curl -fsS \
+  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
+  -H "content-type: application/json" \
+  -H "idempotency-key: magic-link:user-123" \
+  -d '{
+    "from":"auth@tx.example.com",
+    "to":["you@example.com"],
+    "subject":"Your sign-in link",
+    "text":"Use the sign-in link in your app.",
+    "html":"&lt;p&gt;Use the sign-in link in your app.&lt;/p&gt;"
+  }' \
+  https://api.linje.systems/v1/messages</code></pre>
+
+          <div class="inline-notes">
+            <div class="note">
+              <strong>Auth</strong>
+              <p>Use a project token for normal sending.</p>
+            </div>
+            <div class="note">
+              <strong>Idempotency</strong>
+              <p>Set an `idempotency-key` for safe retries.</p>
+            </div>
+            <div class="note">
+              <strong>From domains</strong>
+              <p>Project-token sends must use an allowed `from` domain.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quickstarts" class="docs-section">
+          <div class="section-heading">
+            <h2>Start with the job your app needs.</h2>
+          </div>
+
+          <div class="quickstart-grid">
+            <a href="/en/guides/receive-email-nodejs/">
+              <strong>Build a Node.js receiver</strong>
+              <span>A runnable example with signature verification, SQLite storage, attachments, and retries.</span>
+            </a>
+            <a href="/en/guides/reply-to-email-object/">
+              <strong>Attach replies to an object</strong>
+              <span>Use the same receiver to add a pending reply to the right order.</span>
+            </a>
+            <a href="/en/inbound-email-api/">
+              <strong>Use the inbound email API</strong>
+              <span>Receive messages, replies, and attachments as application events.</span>
+            </a>
+            <a href="/en/transactional-email-api/">
+              <strong>Send transactional email</strong>
+              <span>Use <code>POST /v1/messages</code> with a project token.</span>
+            </a>
+            <a href="/en/inbound-email-webhook/">
+              <strong>Receive inbound email</strong>
+              <span>Create an inbox and verify signed webhooks.</span>
+            </a>
+            <a href="/en/email-to-webhook/">
+              <strong>Route email to HTTP</strong>
+              <span>Use provisioned inboxes for replies, support, and application events.</span>
+            </a>
+            <a href="/en/reply-by-email-api/">
+              <strong>Correlate replies</strong>
+              <span>Generate opaque Reply-To addresses with caller metadata.</span>
+            </a>
+            <a href="/en/webhook-replay/">
+              <strong>Replay failed webhooks</strong>
+              <span>Inspect attempts and redeliver existing events.</span>
+            </a>
+          </div>
+        </section>
+
+        <section id="inbound" class="docs-section">
+          <div class="section-heading">
+            <h2>Use <code>POST /v1/inboxes</code> to turn email into webhooks.</h2>
+          </div>
+
+          <p>
+            You can provision a Linje inbox, point mail directly at it, or forward mail into it.
+            When Linje receives a message, it POSTs a structured JSON payload to your endpoint.
+          </p>
+
+          <pre><code>curl -fsS \
+  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
+  -H "content-type: application/json" \
+  -d '{
+    "id":"support",
+    "webhook-url":"https://app.example.com/inbound"
+  }' \
+  https://api.linje.systems/v1/inboxes</code></pre>
+
+          <pre><code>POST https://app.example.com/inbound
+x-linje-inbound-id: ...
+x-linje-signature: sha256=...
+
+{
+  "schema":"linje.inbound-email.v1",
+  "event-id":"...",
+  "inbound-id":"...",
+  "inbox-id":"support",
+  "email": {
+    "from":[{"email":"user@example.com"}],
+    "to":[{"email":"support@in.example.com"}],
+    "subject":"Need help",
+    "in-reply-to":[],
+    "references":[]
+  },
+  "attachments":[...]
+}</code></pre>
+        </section>
+
+        <section id="replies" class="docs-section">
+          <div class="section-heading">
+            <h2>Map a reply back to an application object.</h2>
+          </div>
+
+          <p>
+            Create an opaque reply route for a project-owned inbox, then use the address returned at
+            creation as the outbound message's Reply-To. The inbound webhook includes the route ID
+            and your immutable metadata.
+          </p>
+
+          <pre><code>curl -fsS \
+  -H "Authorization: Bearer $LINJE_PROJECT_TOKEN" \
+  -H "Idempotency-Key: 018f47d2-89ab-4cde-8123-456789abcdef" \
+  -H "content-type: application/json" \
+  -d '{
+    "inbox-id":"orders",
+    "metadata":{"order-id":"order_82921"}
+  }' \
+  https://api.linje.systems/v1/reply-routes</code></pre>
+
+          <pre><code>{
+  "reply-route": {
+    "id":"route_...",
+    "address":"r+012345...@in.linje.systems",
+    "metadata":{"order-id":"order_82921"}
+  }
+}</code></pre>
+
+          <p><a href="/en/reply-by-email-api/">Read the reply-by-email guide.</a></p>
+        </section>
+
+        <section id="signatures" class="docs-section">
+          <div class="section-heading">
+            <h2>Webhook signatures use HMAC-SHA256 over timestamp + body.</h2>
+          </div>
+
+          <p>
+            Verify against the raw request body bytes, not re-serialized JSON. Linje sends
+            `x-linje-timestamp` and `x-linje-signature` on inbound and outbound webhooks.
+          </p>
+
+          <pre><code>expected = HMAC_SHA256(secret, timestamp + "." + raw_body)
+x-linje-signature = "sha256=&lt;hex&gt;"</code></pre>
+
+          <div class="inline-notes">
+            <div class="note">
+              <strong>Inbound headers</strong>
+              <p>`x-linje-inbound-id`, `x-linje-delivery-id`, `x-linje-timestamp`, `x-linje-signature`</p>
+            </div>
+            <div class="note">
+              <strong>Delivery model</strong>
+              <p>Webhook delivery is at least once, so your endpoint should be idempotent.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" class="docs-section">
+          <div class="section-heading">
+            <h2>Projects give you scoped tokens and sender-domain rules.</h2>
+          </div>
+
+          <p>
+            Project owners do setup in the
+            <a href="https://api.linje.systems/portal/login?lang=en">Linje portal</a>. Claim sender domains
+            there, publish the DNS records Linje gives you, then attach verified domains and copy
+            the project token for runtime use in your application.
+          </p>
+
+          <pre><code>Portal -&gt; Settings
+
+1. Create your first project
+2. Claim a sender domain
+3. Publish the DNS records
+4. Wait for verification, then attach the domain
+5. Copy the project token and webhook secret</code></pre>
+
+          <div class="inline-notes">
+            <div class="note">
+              <strong>Project token</strong>
+              <p>Use it for messages, events, project inboxes, and reply routes.</p>
+            </div>
+            <div class="note">
+              <strong>Inspection</strong>
+              <p>Use the portal for day-to-day timelines and replay, or call the message/event endpoints directly.</p>
+            </div>
+            <div class="note">
+              <strong>Domains</strong>
+              <p>DNS instructions live in the portal so the exact records stay attached to the claim state.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="events" class="docs-section">
+          <div class="section-heading">
+            <h2>Projects can receive delivery lifecycle events too.</h2>
+          </div>
+
+          <p>
+            If a project has an outbound webhook configured, Linje can emit `message.accepted`,
+            `message.delivered`, `message.bounced`, and `message.dead` events.
+          </p>
+
+          <div class="docs-table" role="table" aria-label="Outbound event types">
+            <div class="docs-row docs-head" role="row">
+              <span role="columnheader">Event</span>
+              <span role="columnheader">Meaning</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">message.accepted</strong>
+              <span role="cell">Linje handed the message off successfully.</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">message.delivered</strong>
+              <span role="cell">Remote MX accepted the message.</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">message.bounced</strong>
+              <span role="cell">A DSN bounce was ingested and correlated.</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">message.dead</strong>
+              <span role="cell">Linje stopped retrying delivery.</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="boundary" class="docs-section">
+          <div class="section-heading">
+            <h2>Linje is deliberately not a marketing email platform.</h2>
+          </div>
+
+          <p>
+            Linje does transactional outbound email and inbound email-to-webhook delivery. It does
+            not do campaigns, audiences, lists, open tracking, click tracking, journeys, visual
+            template building, or business-specific routing rules.
+          </p>
+
+          <div class="inline-notes">
+            <div class="note">
+              <strong>Linje owns</strong>
+              <p>Email delivery, webhook delivery, attempts, bounces, signatures, and replay.</p>
+            </div>
+            <div class="note">
+              <strong>Your app owns</strong>
+              <p>Business logic, customer workflows, extraction, triage, and follow-up actions.</p>
+            </div>
+            <div class="note">
+              <strong>The contract</strong>
+              <p>Stable events and artifacts in, explicit API calls and webhooks out.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="reference" class="docs-section">
+          <div class="section-heading">
+            <h2>Key endpoints.</h2>
+          </div>
+          <p>
+            The complete machine-readable contract is available as
+            <a href="https://api.linje.systems/v1/openapi.json">OpenAPI 3.1 JSON</a>.
+          </p>
+
+          <div class="docs-table" role="table" aria-label="Key API endpoints">
+            <div class="docs-row docs-head" role="row">
+              <span role="columnheader">Method</span>
+              <span role="columnheader">Path</span>
+              <span role="columnheader">Purpose</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">POST</strong>
+              <code role="cell">/v1/messages</code>
+              <span role="cell">Send transactional email</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">GET</strong>
+              <code role="cell">/v1/messages</code>
+              <span role="cell">List outbound messages for one project</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">GET</strong>
+              <code role="cell">/v1/messages/:id</code>
+              <span role="cell">Inspect one message</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">POST</strong>
+              <code role="cell">/v1/inboxes</code>
+              <span role="cell">Create or update an inbound inbox</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">GET</strong>
+              <code role="cell">/v1/inboxes</code>
+              <span role="cell">List inboxes</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">POST</strong>
+              <code role="cell">/v1/reply-routes</code>
+              <span role="cell">Create an opaque reply address</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">GET</strong>
+              <code role="cell">/v1/reply-routes</code>
+              <span role="cell">List one project's reply routes</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">GET</strong>
+              <code role="cell">/v1/reply-routes/:id</code>
+              <span role="cell">Inspect one reply route</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">PATCH</strong>
+              <code role="cell">/v1/reply-routes/:id</code>
+              <span role="cell">Disable, enable, or change route expiry</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">GET</strong>
+              <code role="cell">/v1/events</code>
+              <span role="cell">List delivery events for one project</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">POST</strong>
+              <code role="cell">/v1/events/:id/replay</code>
+              <span role="cell">Replay one outbound webhook event</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">GET</strong>
+              <code role="cell">/v1/inbound/messages/:id</code>
+              <span role="cell">Inspect one inbound message</span>
+            </div>
+            <div class="docs-row" role="row">
+              <strong role="cell">POST</strong>
+              <code role="cell">/v1/inbound/messages/:id/replay</code>
+              <span role="cell">Replay one inbound webhook delivery</span>
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer landing-footer">
+      <div class="footer-contact">
+        <a class="brand" href="/en/">Linje</a>
+        <p>Flakstad Software AS<br />Org. no. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      </div>
+      <div class="footer-column">
+        <a href="/en/docs/">Documentation</a>
+        <a href="/en/guides/">Guides</a>
+        <a href="/en/inbound-email-webhook/">Inbound email webhooks</a>
+        <a href="/en/webhook-replay/">Webhook replay</a>
+        <a href="/en/pricing/">Pricing</a>
+        <a href="/en/privacy.html">Privacy</a>
+      </div>
+      <div class="footer-column">
+        <a href="/en/inbound-email-for-amazon-ses/">Replies with Amazon SES</a>
+        <a href="/en/sendgrid-inbound-parse-alternative/">SendGrid Inbound Parse</a>
+        <a href="/en/mailgun-inbound-email-alternative/">Mailgun Inbound</a>
+        <a href="/en/resend-inbound-email-alternative/">Replies with Resend</a>
+      </div>
+    </footer>
+
+    <script src="/site-config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,18 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Linje Docs | Transactional Email and Inbound Webhooks</title>
+    <title>Linje-dokumentasjon | Transaksjonell e-post og webhooks</title>
     <meta
       name="description"
-      content="Linje API docs for transactional email, inbound email webhooks, project setup, and operational inspection."
+      content="API-dokumentasjon for transaksjonell e-post, mottak med webhooks, prosjektoppsett og leveringshistorikk."
     />
-    <meta property="og:title" content="Linje Docs | Transactional Email and Inbound Webhooks" />
-    <meta property="og:description" content="Integrate transactional email, inbound email webhooks, programmable replies, signatures, and replay." />
+    <meta property="og:title" content="Linje-dokumentasjon | Transaksjonell e-post og webhooks" />
+    <meta property="og:description" content="Integrer transaksjonell e-post, innkommende webhooks og svaradresser. Verifiser signaturer og spill av leveranser på nytt." />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/docs/" />
     <meta name="twitter:card" content="summary" />
+    <link rel="alternate" hreflang="nb" href="https://linje.systems/docs/" />
+    <link rel="alternate" hreflang="en" href="https://linje.systems/en/docs/" />
     <link rel="canonical" href="https://linje.systems/docs/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,103 +31,98 @@
     <div class="signal-grid" aria-hidden="true"></div>
 
     <header class="concept-bar docs-bar">
-      <a class="brand" href="../index.html">Linje</a>
-      <nav class="site-nav" aria-label="Top navigation">
-        <a href="../index.html">Home</a>
-        <a href="../docs/">Docs</a>
-        <a href="../inbound-email-api/">Inbound email</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
+      <a class="brand" href="../index.html" aria-label="Linje, forsiden">Linje</a>
+      <nav class="site-nav" aria-label="Hovedmeny">
+        <a href="/transactional-email-api/">Sending</a>
+        <a href="/inbound-email-api/">Mottak</a>
+        <a href="/reply-by-email-api/">Svar</a>
+        <a href="/docs/" aria-current="page">Dokumentasjon</a>
+        <a href="/pricing/">Priser</a>
+        <a href="/en/docs/" lang="en" hreflang="en">English</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
       </nav>
     </header>
 
     <main class="docs-shell">
-      <aside class="docs-nav">
-        <p class="eyebrow">Docs</p>
-        <a href="#overview">Overview</a>
-        <a href="#auth">Auth</a>
-        <a href="#send">Send email</a>
-        <a href="#quickstarts">Quickstarts</a>
-        <a href="#inbound">Inbound email</a>
-        <a href="#replies">Replies</a>
-        <a href="#signatures">Signatures</a>
-        <a href="#projects">Projects</a>
-        <a href="#events">Event webhooks</a>
-        <a href="#boundary">Boundary</a>
-        <a href="#reference">Reference</a>
+      <aside class="docs-nav" aria-label="På denne siden">
+        <a href="#overview">Oversikt</a>
+        <a href="#auth">Tilgang</a>
+        <a href="#send">Send e-post</a>
+        <a href="#quickstarts">Kom i gang</a>
+        <a href="#inbound">Innkommende e-post</a>
+        <a href="#replies">Svar på e-post</a>
+        <a href="#signatures">Signaturer</a>
+        <a href="#projects">Prosjekter</a>
+        <a href="#events">Webhook-hendelser</a>
+        <a href="#boundary">Ansvarsdeling</a>
+        <a href="#reference">Referanse</a>
       </aside>
 
       <article class="docs-main">
         <section id="overview" class="docs-hero">
-          <p class="eyebrow">API docs</p>
-          <h1>Transactional email and inbound email webhooks.</h1>
+          <h1>Send og motta e-post fra appen</h1>
           <p class="subhead">
-            Linje handles product email in both directions. Your app can send transactional email
-            with one API call, and inbound mail can come back as a signed JSON webhook.
+            Send transaksjonell e-post med ett API-kall, og motta innkommende meldinger som signerte JSON-webhooks.
           </p>
 
           <div class="docs-summary">
             <div>
-              <span class="summary-label">Send mail</span>
+              <span class="summary-label">Send e-post</span>
               <code>POST /v1/messages</code>
             </div>
             <div>
-              <span class="summary-label">Create inbox</span>
+              <span class="summary-label">Opprett innboks</span>
               <code>POST /v1/inboxes</code>
             </div>
             <div>
-              <span class="summary-label">Portal setup</span>
-              <code>Portal -&gt; Settings</code>
+              <span class="summary-label">Oppsett i portalen</span>
+              <code>Portalinnstillinger</code>
             </div>
           </div>
         </section>
 
         <section id="auth" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Auth</p>
-            <h2>Portal access plus two scoped credentials.</h2>
+            <h2>Tilganger i portalen og API-et</h2>
           </div>
 
-          <div class="docs-table" role="table" aria-label="Authentication model">
+          <div class="docs-table" role="table" aria-label="Tilgangsmodell">
             <div class="docs-row docs-head" role="row">
-              <span role="columnheader">Credential</span>
-              <span role="columnheader">Use</span>
-              <span role="columnheader">Scope</span>
+              <span role="columnheader">Tilgang</span>
+              <span role="columnheader">Bruk</span>
+              <span role="columnheader">Omfang</span>
             </div>
             <div class="docs-row" role="row">
-              <strong role="cell">Portal session</strong>
-              <span role="cell">Claim sender domains, rotate tokens, configure webhooks, inspect traffic</span>
-              <span role="cell">One account in the UI</span>
+              <strong role="cell">Portalinnlogging</strong>
+              <span role="cell">Legg til avsenderdomener, roter nøkler, konfigurer webhooks og se trafikk</span>
+              <span role="cell">Én konto i portalen</span>
             </div>
             <div class="docs-row" role="row">
-              <strong role="cell">Project token</strong>
-              <span role="cell">Send mail, inspect messages/events, manage project inboxes</span>
-              <span role="cell">One project</span>
+              <strong role="cell">API-nøkkel for prosjektet</strong>
+              <span role="cell">Send e-post, se meldinger og hendelser, og administrer prosjektets innbokser</span>
+              <span role="cell">Ett prosjekt</span>
             </div>
             <div class="docs-row" role="row">
-              <strong role="cell">Inbox manage token</strong>
-              <span role="cell">Inspect or manage one inbox</span>
-              <span role="cell">One inbox</span>
+              <strong role="cell">Administrasjonsnøkkel for innboksen</strong>
+              <span role="cell">Inspiser eller administrer én innboks</span>
+              <span role="cell">Én innboks</span>
             </div>
           </div>
           <p>
             <a class="button button-primary" href="https://api.linje.systems/portal/login" data-track="cta_docs_start" data-event="linje.signup_started"
-              >Start free</a
+              >Kom i gang gratis</a
             >
           </p>
         </section>
 
         <section id="send" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Send email</p>
-            <h2>Use <code>POST /v1/messages</code> for transactional mail.</h2>
+            <h2>Bruk <code>POST /v1/messages</code> for å sende transaksjonell e-post</h2>
           </div>
 
           <p>
-            This is the core send endpoint. It is intended for receipts, magic links, password
-            resets, invites, and other product mail.
+            Bruk dette endepunktet for kvitteringer, innloggingslenker, tilbakestilling av passord og invitasjoner.
           </p>
 
           <pre><code>curl -fsS \
@@ -134,79 +132,76 @@
   -d '{
     "from":"auth@tx.example.com",
     "to":["you@example.com"],
-    "subject":"Your sign-in link",
-    "text":"Use the sign-in link in your app.",
-    "html":"&lt;p&gt;Use the sign-in link in your app.&lt;/p&gt;"
+    "subject":"Innloggingslenken din",
+    "text":"Bruk innloggingslenken i appen.",
+    "html":"&lt;p&gt;Bruk innloggingslenken i appen.&lt;/p&gt;"
   }' \
   https://api.linje.systems/v1/messages</code></pre>
 
           <div class="inline-notes">
             <div class="note">
-              <strong>Auth</strong>
-              <p>Use a project token for normal sending.</p>
+              <strong>Tilgang</strong>
+              <p>Bruk prosjektets API-nøkkel for å sende.</p>
             </div>
             <div class="note">
-              <strong>Idempotency</strong>
-              <p>Set an `idempotency-key` for safe retries.</p>
+              <strong>Idempotens</strong>
+              <p>Sett <code>idempotency-key</code> slik at nye forsøk ikke sender meldingen flere ganger.</p>
             </div>
             <div class="note">
-              <strong>From domains</strong>
-              <p>Project-token sends must use an allowed `from` domain.</p>
+              <strong>Avsenderdomener</strong>
+              <p>Bruk et godkjent <code>from</code>-domene når du sender med prosjektets API-nøkkel.</p>
             </div>
           </div>
         </section>
 
         <section id="quickstarts" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Quickstarts</p>
-            <h2>Start with the job your app needs.</h2>
+            <h2>Velg oppgaven du vil løse</h2>
           </div>
 
           <div class="quickstart-grid">
             <a href="../guides/receive-email-nodejs/">
-              <strong>Build a Node.js receiver</strong>
-              <span>A runnable example with signature verification, SQLite storage, attachments, and retries.</span>
+              <strong>Bygg et mottak i Node.js</strong>
+              <span>Et kjørbart eksempel med signaturverifisering, SQLite, vedlegg og nye forsøk.</span>
             </a>
             <a href="../guides/reply-to-email-object/">
-              <strong>Attach replies to an object</strong>
-              <span>Use the same receiver to add a pending reply to the right order.</span>
+              <strong>Knytt svar til riktig ordre</strong>
+              <span>Bruk samme mottak for å legge inn et svar til behandling på riktig ordre.</span>
             </a>
             <a href="../inbound-email-api/">
-              <strong>Use the inbound email API</strong>
-              <span>Receive messages, replies, and attachments as application events.</span>
+              <strong>Bruk API-et for innkommende e-post</strong>
+              <span>Motta meldinger, svar og vedlegg som hendelser i appen.</span>
             </a>
             <a href="../transactional-email-api/">
-              <strong>Send transactional email</strong>
-              <span>Use <code>POST /v1/messages</code> with a project token.</span>
+              <strong>Send transaksjonell e-post</strong>
+              <span>Bruk <code>POST /v1/messages</code> med prosjektets API-nøkkel.</span>
             </a>
             <a href="../inbound-email-webhook/">
-              <strong>Receive inbound email</strong>
-              <span>Create an inbox and verify signed webhooks.</span>
+              <strong>Motta innkommende e-post</strong>
+              <span>Opprett en innboks og verifiser signerte webhooks.</span>
             </a>
             <a href="../email-to-webhook/">
-              <strong>Route email to HTTP</strong>
-              <span>Use provisioned inboxes for replies, support, and application events.</span>
+              <strong>Rut e-post til et HTTP-endepunkt</strong>
+              <span>Bruk innbokser til e-postsvar, kundestøtte og hendelser i appen.</span>
             </a>
             <a href="../reply-by-email-api/">
-              <strong>Correlate replies</strong>
-              <span>Generate opaque Reply-To addresses with caller metadata.</span>
+              <strong>Knytt svar til riktig sak</strong>
+              <span>Opprett unike Reply-To-adresser med metadata fra appen.</span>
             </a>
             <a href="../webhook-replay/">
-              <strong>Replay failed webhooks</strong>
-              <span>Inspect attempts and redeliver existing events.</span>
+              <strong>Spill av mislykkede webhooks på nytt</strong>
+              <span>Se tidligere forsøk og lever eksisterende hendelser på nytt.</span>
             </a>
           </div>
         </section>
 
         <section id="inbound" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Inbound email</p>
-            <h2>Use <code>POST /v1/inboxes</code> to turn email into webhooks.</h2>
+            <h2>Bruk <code>POST /v1/inboxes</code> for å motta e-post som webhooks</h2>
           </div>
 
           <p>
-            You can provision a Linje inbox, point mail directly at it, or forward mail into it.
-            When Linje receives a message, it POSTs a structured JSON payload to your endpoint.
+            Opprett en Linje-innboks og send e-post direkte til den, eller videresend fra en eksisterende adresse. Linje sender meldingen som strukturert JSON med POST til endepunktet ditt.
           </p>
 
           <pre><code>curl -fsS \
@@ -230,7 +225,7 @@ x-linje-signature: sha256=...
   "email": {
     "from":[{"email":"user@example.com"}],
     "to":[{"email":"support@in.example.com"}],
-    "subject":"Need help",
+    "subject":"Trenger hjelp",
     "in-reply-to":[],
     "references":[]
   },
@@ -240,14 +235,11 @@ x-linje-signature: sha256=...
 
         <section id="replies" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Programmable replies</p>
-            <h2>Map a reply back to an application object.</h2>
+            <h2>Knytt et svar til riktig objekt i appen</h2>
           </div>
 
           <p>
-            Create an opaque reply route for a project-owned inbox, then use the address returned at
-            creation as the outbound message's Reply-To. The inbound webhook includes the route ID
-            and your immutable metadata.
+            Opprett en unik svaradresse for en innboks i prosjektet, og sett den i Reply-To-feltet på utgående e-post. Webhooken inkluderer ID-en til ruten og de opprinnelige metadataene dine.
           </p>
 
           <pre><code>curl -fsS \
@@ -268,18 +260,16 @@ x-linje-signature: sha256=...
   }
 }</code></pre>
 
-          <p><a href="../reply-by-email-api/">Read the reply-by-email guide.</a></p>
+          <p><a href="../reply-by-email-api/">Les guiden for e-postsvar.</a></p>
         </section>
 
         <section id="signatures" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Signatures</p>
-            <h2>Webhook signatures use HMAC-SHA256 over timestamp + body.</h2>
+            <h2>Webhooks signeres med HMAC-SHA256 over tidsstempel og innhold</h2>
           </div>
 
           <p>
-            Verify against the raw request body bytes, not re-serialized JSON. Linje sends
-            `x-linje-timestamp` and `x-linje-signature` on inbound and outbound webhooks.
+            Verifiser byte for byte mot den opprinnelige forespørselen. Linje sender <code>x-linje-timestamp</code> og <code>x-linje-signature</code> på innkommende og utgående webhooks.
           </p>
 
           <pre><code>expected = HMAC_SHA256(secret, timestamp + "." + raw_body)
@@ -287,196 +277,186 @@ x-linje-signature = "sha256=&lt;hex&gt;"</code></pre>
 
           <div class="inline-notes">
             <div class="note">
-              <strong>Inbound headers</strong>
-              <p>`x-linje-inbound-id`, `x-linje-delivery-id`, `x-linje-timestamp`, `x-linje-signature`</p>
+              <strong>Headere for innkommende webhooks</strong>
+              <p><code>x-linje-inbound-id</code>, <code>x-linje-delivery-id</code>, <code>x-linje-timestamp</code>, <code>x-linje-signature</code></p>
             </div>
             <div class="note">
-              <strong>Delivery model</strong>
-              <p>Webhook delivery is at least once, so your endpoint should be idempotent.</p>
+              <strong>Leveringsmodell</strong>
+              <p>En webhook kan leveres flere ganger. Sørg for at endepunktet håndterer gjentatte leveranser uten duplikater.</p>
             </div>
           </div>
         </section>
 
         <section id="projects" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Projects and domains</p>
-            <h2>Projects give you scoped tokens and sender-domain rules.</h2>
+            <h2>Hvert prosjekt har egne nøkler og avsenderdomener</h2>
           </div>
 
           <p>
-            Project owners do setup in the
-            <a href="https://api.linje.systems/portal/login">Linje portal</a>. Claim sender domains
-            there, publish the DNS records Linje gives you, then attach verified domains and copy
-            the project token for runtime use in your application.
+            Prosjekteieren administrerer oppsettet i
+            <a href="https://api.linje.systems/portal/login">Linje-portalen</a>. Legg til avsenderdomenene og publiser DNS-oppføringene Linje gir deg. Knytt de verifiserte domenene til prosjektet, og kopier API-nøkkelen til appen.
           </p>
 
-          <pre><code>Portal -&gt; Settings
-
-1. Create your first project
-2. Claim a sender domain
-3. Publish the DNS records
-4. Wait for verification, then attach the domain
-5. Copy the project token and webhook secret</code></pre>
+          <ol class="project-setup">
+            <li>Opprett et prosjekt.</li>
+            <li>Legg til et avsenderdomene og publiser DNS-oppføringene.</li>
+            <li>Vent på verifisering, og knytt domenet til prosjektet.</li>
+            <li>Kopier prosjektets API-nøkkel og webhookens hemmelighet.</li>
+          </ol>
 
           <div class="inline-notes">
             <div class="note">
-              <strong>Project token</strong>
-              <p>Use it for messages, events, project inboxes, and reply routes.</p>
+              <strong>API-nøkkel for prosjektet</strong>
+              <p>Bruk nøkkelen til meldinger, hendelser, innbokser og svarruter.</p>
             </div>
             <div class="note">
-              <strong>Inspection</strong>
-              <p>Use the portal for day-to-day timelines and replay, or call the message/event endpoints directly.</p>
+              <strong>Leveringshistorikk</strong>
+              <p>Følg tidslinjen og spill av hendelser på nytt i portalen, eller hent meldinger og hendelser direkte via API-et.</p>
             </div>
             <div class="note">
-              <strong>Domains</strong>
-              <p>DNS instructions live in the portal so the exact records stay attached to the claim state.</p>
+              <strong>Domener</strong>
+              <p>Portalen viser hvilke DNS-oppføringer som hører til domenet, og om de er verifisert.</p>
             </div>
           </div>
         </section>
 
         <section id="events" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Outbound event webhooks</p>
-            <h2>Projects can receive delivery lifecycle events too.</h2>
+            <h2>Prosjekter kan motta hendelser om e-postleveringen</h2>
           </div>
 
           <p>
-            If a project has an outbound webhook configured, Linje can emit `message.accepted`,
-            `message.delivered`, `message.bounced`, and `message.dead` events.
+            Når prosjektet har en webhook for utgående e-post, kan Linje sende hendelsene <code>message.accepted</code>, <code>message.delivered</code>, <code>message.bounced</code> og <code>message.dead</code>.
           </p>
 
-          <div class="docs-table" role="table" aria-label="Outbound event types">
+          <div class="docs-table docs-table-events" role="table" aria-label="Hendelsestyper for utgående e-post">
             <div class="docs-row docs-head" role="row">
-              <span role="columnheader">Event</span>
-              <span role="columnheader">Meaning</span>
+              <span role="columnheader">Hendelse</span>
+              <span role="columnheader">Betydning</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">message.accepted</strong>
-              <span role="cell">Linje handed the message off successfully.</span>
+              <span role="cell">Linje overleverte meldingen til transportlaget.</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">message.delivered</strong>
-              <span role="cell">Remote MX accepted the message.</span>
+              <span role="cell">Mottakerens e-postserver godtok meldingen.</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">message.bounced</strong>
-              <span role="cell">A DSN bounce was ingested and correlated.</span>
+              <span role="cell">En returmelding (DSN) ble mottatt og koblet til meldingen.</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">message.dead</strong>
-              <span role="cell">Linje stopped retrying delivery.</span>
+              <span role="cell">Linje har avsluttet leveringsforsøkene.</span>
             </div>
           </div>
         </section>
 
         <section id="boundary" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Boundary</p>
-            <h2>Linje is deliberately not a marketing email platform.</h2>
+            <h2>Hva Linje og appen håndterer</h2>
           </div>
 
           <p>
-            Linje does transactional outbound email and inbound email-to-webhook delivery. It does
-            not do campaigns, audiences, lists, open tracking, click tracking, journeys, visual
-            template building, or business-specific routing rules.
+            Linje sender transaksjonell e-post og leverer innkommende e-post som webhooks. Kampanjer, mottakerlister, åpnings- og klikksporing, markedsføringsløp og visuelle maler ligger utenfor tjenesten.
           </p>
 
           <div class="inline-notes">
             <div class="note">
-              <strong>Linje owns</strong>
-              <p>Email delivery, webhook delivery, attempts, bounces, signatures, and replay.</p>
+              <strong>Linjes ansvar</strong>
+              <p>E-postlevering, webhooks, leveringsforsøk, returer, signaturer og ny avspilling.</p>
             </div>
             <div class="note">
-              <strong>Your app owns</strong>
-              <p>Business logic, customer workflows, extraction, triage, and follow-up actions.</p>
+              <strong>Appens ansvar</strong>
+              <p>Forretningslogikk, kundearbeidsflyt, datauttrekk, sortering og oppfølging.</p>
             </div>
             <div class="note">
-              <strong>The contract</strong>
-              <p>Stable events and artifacts in, explicit API calls and webhooks out.</p>
+              <strong>API-kontrakten</strong>
+              <p>API-kall og webhooks gir strukturerte hendelser og tilgang til meldinger og vedlegg.</p>
             </div>
           </div>
         </section>
 
         <section id="reference" class="docs-section">
           <div class="section-heading">
-            <p class="eyebrow">Reference</p>
-            <h2>Key endpoints.</h2>
+            <h2>Sentrale API-endepunkter</h2>
           </div>
           <p>
-            The complete machine-readable contract is available as
+            Den komplette maskinlesbare kontrakten finnes som
             <a href="https://api.linje.systems/v1/openapi.json">OpenAPI 3.1 JSON</a>.
           </p>
 
-          <div class="docs-table" role="table" aria-label="Key API endpoints">
+          <div class="docs-table" role="table" aria-label="Sentrale API-endepunkter">
             <div class="docs-row docs-head" role="row">
-              <span role="columnheader">Method</span>
-              <span role="columnheader">Path</span>
-              <span role="columnheader">Purpose</span>
+              <span role="columnheader">Metode</span>
+              <span role="columnheader">Sti</span>
+              <span role="columnheader">Formål</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">POST</strong>
               <code role="cell">/v1/messages</code>
-              <span role="cell">Send transactional email</span>
+              <span role="cell">Send transaksjonell e-post</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">GET</strong>
               <code role="cell">/v1/messages</code>
-              <span role="cell">List outbound messages for one project</span>
+              <span role="cell">List utgående meldinger for ett prosjekt</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">GET</strong>
               <code role="cell">/v1/messages/:id</code>
-              <span role="cell">Inspect one message</span>
+              <span role="cell">Se én melding</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">POST</strong>
               <code role="cell">/v1/inboxes</code>
-              <span role="cell">Create or update an inbound inbox</span>
+              <span role="cell">Opprett eller oppdater en innboks</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">GET</strong>
               <code role="cell">/v1/inboxes</code>
-              <span role="cell">List inboxes</span>
+              <span role="cell">List innbokser</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">POST</strong>
               <code role="cell">/v1/reply-routes</code>
-              <span role="cell">Create an opaque reply address</span>
+              <span role="cell">Opprett en unik svaradresse</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">GET</strong>
               <code role="cell">/v1/reply-routes</code>
-              <span role="cell">List one project's reply routes</span>
+              <span role="cell">List svarrutene i et prosjekt</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">GET</strong>
               <code role="cell">/v1/reply-routes/:id</code>
-              <span role="cell">Inspect one reply route</span>
+              <span role="cell">Se én svarrute</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">PATCH</strong>
               <code role="cell">/v1/reply-routes/:id</code>
-              <span role="cell">Disable, enable, or change route expiry</span>
+              <span role="cell">Deaktiver, aktiver eller endre utløpsdato for en svarrute</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">GET</strong>
               <code role="cell">/v1/events</code>
-              <span role="cell">List delivery events for one project</span>
+              <span role="cell">List leveringshendelser for ett prosjekt</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">POST</strong>
               <code role="cell">/v1/events/:id/replay</code>
-              <span role="cell">Replay one outbound webhook event</span>
+              <span role="cell">Spill av én utgående webhook-hendelse på nytt</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">GET</strong>
               <code role="cell">/v1/inbound/messages/:id</code>
-              <span role="cell">Inspect one inbound message</span>
+              <span role="cell">Se én innkommende melding</span>
             </div>
             <div class="docs-row" role="row">
               <strong role="cell">POST</strong>
               <code role="cell">/v1/inbound/messages/:id/replay</code>
-              <span role="cell">Replay one inbound webhook delivery</span>
+              <span role="cell">Spill av én innkommende webhook-leveranse på nytt</span>
             </div>
           </div>
         </section>
@@ -484,21 +464,21 @@ x-linje-signature = "sha256=&lt;hex&gt;"</code></pre>
     </main>
 
     <footer class="site-footer docs-footer">
-      <p>Linje docs</p>
+      <p>Linje-dokumentasjon</p>
       <div>
-        <a href="../index.html">Home</a>
-        <a href="../transactional-email-api/">Transactional email</a>
-        <a href="../inbound-email-api/">Inbound email API</a>
-        <a href="../inbound-email-webhook/">Inbound webhooks</a>
-        <a href="../email-to-webhook/">Email to webhook</a>
-        <a href="../reply-by-email-api/">Replies</a>
-        <a href="../webhook-replay/">Replay</a>
-        <a href="../pricing/">Pricing</a>
-        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Start free</a>
-        <a href="https://api.linje.systems/portal/login">Sign in</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../index.html">Forside</a>
+        <a href="../transactional-email-api/">Transaksjonell e-post</a>
+        <a href="../inbound-email-api/">API for innkommende e-post</a>
+        <a href="../inbound-email-webhook/">Webhooks for innkommende e-post</a>
+        <a href="../email-to-webhook/">E-post til webhook</a>
+        <a href="../reply-by-email-api/">Svar på e-post</a>
+        <a href="../webhook-replay/">Spill av på nytt</a>
+        <a href="../pricing/">Priser</a>
+        <a href="https://api.linje.systems/portal/login" data-track="cta_nav_start_free" data-event="linje.signup_started">Kom i gang gratis</a>
+        <a href="https://api.linje.systems/portal/login">Logg inn</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
-      <p class="footer-company">Flakstad Software AS · Org. no. 935 382 017 · <a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
+      <p class="footer-company">Flakstad Software AS<br />Org.nr. 935 382 017<br /><a href="mailto:hello@linje.systems">hello@linje.systems</a></p>
     </footer>
 
     <script src="../site-config.js"></script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,16 +7,17 @@
     <meta http-equiv="refresh" content="0; url=../" />
     <link rel="canonical" href="https://linje.systems/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Linje | Manual</title>
+    <title>Linje | Brukerveiledning</title>
     <meta
       name="description"
-      content="Concept 03 for Linje: a manual-style landing page that presents Linje as a small, direct product for transactional email and inbound email webhooks."
+      content="En kort brukerveiledning for transaksjonell e-post og webhooks for innkommende meldinger."
     />
-    <meta property="og:title" content="Linje | Manual" />
+    <meta property="og:title" content="Linje | Brukerveiledning" />
     <meta
       property="og:description"
-      content="API for transactional email. Webhooks for incoming email. Concept 03."
+      content="API for transaksjonell e-post og webhooks for innkommende meldinger."
     />
+    <meta property="og:locale" content="nb_NO" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://linje.systems/thread/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,51 +32,50 @@
     <header class="manual-bar">
       <div class="manual-brand">
         <a href="../index.html">Linje</a>
-        <p>Manual format. Same product boundary.</p>
+        <p>Eksempler på utsending og mottak.</p>
       </div>
-      <nav class="manual-topnav" aria-label="Concept variants">
-        <a href="../index.html">01 Signal</a>
-        <a href="../route/index.html">02 Poster</a>
-        <a class="is-active" aria-current="page" href="index.html">03 Manual</a>
+      <nav class="manual-topnav" aria-label="Sidevarianter">
+        <a href="../index.html">Forside</a>
+        <a href="../route/index.html">Plakat</a>
+        <a class="is-active" aria-current="page" href="index.html">Brukerveiledning</a>
       </nav>
     </header>
 
     <main class="manual-main">
       <aside class="manual-nav">
-        <p class="manual-kicker">Contents</p>
-        <a href="#summary">Summary</a>
-        <a href="#two-jobs">Two Jobs</a>
-        <a href="#requests">Requests</a>
-        <a href="#boundary">Boundary</a>
-        <a href="#signup">Contact</a>
+        <p class="manual-kicker">Innhold</p>
+        <a href="#summary">Oversikt</a>
+        <a href="#two-jobs">Bruksområder</a>
+        <a href="#requests">Forespørsler</a>
+        <a href="#boundary">Ansvarsdeling</a>
+        <a href="#signup">Kontakt</a>
       </aside>
 
       <article class="manual-doc">
         <section id="summary" class="doc-section">
-          <p class="manual-kicker">Concept 03 / Manual</p>
-          <h1>API for transactional email. Webhooks for incoming email.</h1>
+          <p class="manual-kicker">Linje</p>
+          <h1>Send e-post via API, motta via webhooks</h1>
           <p class="doc-lead">
-            Linje is deliberately small. It helps software send operational email and turn inbound
-            email into something your application can consume.
+            Linje sender transaksjonell e-post og gjør innkommende e-post tilgjengelig for appen din.
           </p>
         </section>
 
         <section id="two-jobs" class="doc-section">
-          <h2>Two jobs</h2>
+          <h2>Send og motta e-post</h2>
           <ol class="manual-steps">
             <li>
-              <strong>Send product email.</strong>
-              <span>Receipts, password resets, invites, account notifications.</span>
+              <strong>Send e-post fra appen</strong>
+              <span>Kvitteringer, innloggingslenker, invitasjoner og kontovarsler.</span>
             </li>
             <li>
-              <strong>Receive product email.</strong>
-              <span>Provision inboxes and receive signed webhook events with attachments.</span>
+              <strong>Motta e-post i appen</strong>
+              <span>Opprett innbokser og motta signerte webhook-hendelser med vedlegg.</span>
             </li>
           </ol>
         </section>
 
         <section id="requests" class="doc-section">
-          <h2>Example requests</h2>
+          <h2>Eksempler på forespørsler</h2>
           <div class="snippet-stack">
             <div class="snippet">
               <div class="snippet-head">
@@ -87,13 +87,13 @@
   -d '{
     "from": "no-reply@tx.example.com",
     "to": ["you@example.com"],
-    "subject": "Welcome"
+    "subject": "Velkommen"
   }'</code></pre>
             </div>
 
             <div class="snippet">
               <div class="snippet-head">
-                <span>Receive</span>
+                <span>Motta</span>
                 <code>/v1/inboxes + webhook</code>
               </div>
               <pre><code>{
@@ -107,23 +107,23 @@
         </section>
 
         <section id="boundary" class="doc-section">
-          <h2>Boundary</h2>
+          <h2>Ansvarsdeling</h2>
           <div class="boundary-table">
             <div class="row row-head">
-              <span>Included</span>
-              <span>Left out on purpose</span>
+              <span>Inkludert</span>
+              <span>Andre behov</span>
             </div>
             <div class="row">
-              <span>Transactional send API</span>
-              <span>Campaign broadcasts</span>
+              <span>API for transaksjonell e-post</span>
+              <span>Kampanjer</span>
             </div>
             <div class="row">
-              <span>Inbound email to webhook events</span>
-              <span>List management</span>
+              <span>Innkommende e-post som webhooks</span>
+              <span>Mottakerlister</span>
             </div>
             <div class="row">
-              <span>Project-owner portal</span>
-              <span>Template builders and tracking suites</span>
+              <span>Portal for prosjekteiere</span>
+              <span>Malbygging og sporing</span>
             </div>
           </div>
         </section>
@@ -131,10 +131,10 @@
 
       <aside class="manual-rail">
         <div id="signup" class="rail-card">
-          <p class="manual-kicker">Self-service preview</p>
-          <h2>Start free with a magic link.</h2>
+          <p class="manual-kicker">Prøveperiode</p>
+          <h2>Kom i gang gratis med en innloggingslenke</h2>
           <p>
-            Create a project and API token without an access request. Preview limits apply.
+            Opprett et prosjekt og en API-nøkkel direkte. Meldingskvoten for prøveperioden gjelder.
           </p>
 
           <div class="rail-closed">
@@ -143,29 +143,29 @@
               href="https://api.linje.systems/portal/login"
               data-track="cta_manual_start"
               data-event="linje.signup_started"
-              >Start free</a
+              >Kom i gang gratis</a
             >
-            <a class="manual-link" href="../docs/index.html" data-track="cta_manual_docs">Read docs</a>
+            <a class="manual-link" href="../docs/index.html" data-track="cta_manual_docs">Les dokumentasjonen</a>
           </div>
         </div>
 
         <div class="rail-note">
-          <p class="manual-kicker">Short version</p>
+          <p class="manual-kicker">Kort oppsummert</p>
           <ul>
-            <li>Simple send API</li>
-            <li>Simple inbound webhook flow</li>
-            <li>Clear product boundary</li>
+            <li>API for å sende e-post</li>
+            <li>Webhooks for å motta e-post</li>
+            <li>Prosjekter og innbokser i portalen</li>
           </ul>
         </div>
       </aside>
     </main>
 
     <footer class="manual-footer">
-      <p>Concept 03: docs-first and much less visual noise.</p>
+      <p>Linje</p>
       <div>
-        <a href="../index.html">Concept 01</a>
-        <a href="../route/index.html">Concept 02</a>
-        <a href="../privacy.html">Privacy</a>
+        <a href="../index.html">Forside</a>
+        <a href="../route/index.html">Plakat</a>
+        <a href="../privacy.html">Personvern</a>
       </div>
     </footer>
 

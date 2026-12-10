@@ -1,4 +1,12 @@
+/* Hallmark · v2.0.0 · redesign: full · theme: Linje palette · genre: modern-minimal · hero: split · signature: a reply returns to its invoice · built: linje-site */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: supporting pages share a layout, so each leads into its own integration material. */
+/* Hallmark · waive 77 · short technical sections and a concise pricing link · headings and code use their natural measure so the API calls remain readable. */
 :root {
+  --font-body: "Manrope", sans-serif;
+  --font-brand: "Oxanium", sans-serif;
+  --font-code: "IBM Plex Mono", monospace;
+  --canvas: 1120px;
+  --layout-gap: clamp(1.5rem, 4vw, 3rem);
   color-scheme: light dark;
   --bg: #ffffff;
   --bg-2: #f4f7f9;
@@ -40,13 +48,13 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  overflow-x: clip;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "Manrope", sans-serif;
-  overflow-x: hidden;
+  font-family: var(--font-body);
 }
 
 a {
@@ -61,7 +69,7 @@ a {
 .signal-main,
 .site-footer,
 .legal-shell {
-  width: min(1120px, calc(100% - clamp(2rem, 6vw, 5rem)));
+  width: min(var(--canvas), calc(100% - clamp(2rem, 6vw, 5rem)));
   margin: 0 auto;
 }
 
@@ -78,11 +86,9 @@ a {
   display: inline-flex;
   gap: 0.65rem;
   align-items: center;
-  font-family: "Oxanium", sans-serif;
+  font-family: var(--font-brand);
   font-size: 1.75rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -108,12 +114,11 @@ a {
   text-decoration: none;
   border: 1px solid var(--line);
   padding: 0.7rem 1rem;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--font-code);
   font-size: 0.8rem;
 }
 
 .hero-actions,
-.hero-meta,
 .site-footer div,
 .legal-actions {
   display: flex;
@@ -125,11 +130,6 @@ a {
   padding: clamp(3.2rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem);
 }
 
-.signal-hero,
-.signal-rails,
-.signal-details,
-.seo-section,
-.pricing-section,
 .signup-section,
 .legal-shell {
   border-top: 1px solid var(--line);
@@ -139,45 +139,23 @@ a {
   border-top: 2px solid var(--accent);
 }
 
-.signal-hero {
-  border-top: 0;
-}
-
-.signal-rails {
-  border-top-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-}
-
-.signal-hero,
-.signal-rails,
-.signal-details,
-.seo-section,
-.pricing-section,
 .signup-section {
   padding: clamp(3.5rem, 7vw, 6.5rem) 0;
 }
 
-.eyebrow,
-.hero-meta span,
-.rail-stop,
-.button,
-.legal-home {
-  font-family: "IBM Plex Mono", monospace;
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--accent);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+.button {
+  font-family: var(--font-code);
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.05;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 h1 {
@@ -195,9 +173,6 @@ h3 {
 }
 
 .subhead,
-.rail-copy p,
-.detail-intro p,
-.detail-item p,
 .signup-copy p,
 .site-footer,
 .legal-shell p {
@@ -211,27 +186,6 @@ h3 {
   font-size: clamp(1.05rem, 1.4vw, 1.22rem);
 }
 
-.hero-meta {
-  gap: 0.7rem 1rem;
-  margin-bottom: 2rem;
-}
-
-.hero-meta span {
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.hero-meta span::before {
-  content: "";
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-right: 0.5rem;
-  background: var(--accent);
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -240,8 +194,6 @@ h3 {
   padding: 0.85rem 1.15rem;
   border: 1px solid transparent;
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   text-decoration: none;
   cursor: pointer;
 }
@@ -256,86 +208,6 @@ h3 {
   background: transparent;
 }
 
-.signal-rails {
-  display: grid;
-  gap: 0;
-}
-
-.rail-row {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.68fr) minmax(320px, 1.1fr) minmax(260px, 0.82fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-  padding: clamp(1.8rem, 4vw, 3rem) 0;
-}
-
-.rail-row + .rail-row {
-  border-top: 1px solid var(--line);
-}
-
-.rail-copy h2 {
-  margin: 0.55rem 0 0.65rem;
-}
-
-.rail-diagram {
-  padding-top: 0.35rem;
-}
-
-.rail-chain {
-  --rail-gap: 1rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--rail-gap);
-  min-height: 4rem;
-}
-
-.rail-stop {
-  position: relative;
-  padding-top: 1.25rem;
-  color: var(--ink);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.rail-stop::before {
-  content: "";
-  position: absolute;
-  top: 0.15rem;
-  left: 0;
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--accent);
-  box-shadow: 0 0 0 8px rgba(136, 241, 139, 0.08);
-}
-
-.rail-stop:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 0.45rem;
-  left: 0.3rem;
-  width: calc(100% + var(--rail-gap));
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--accent) 34%, transparent),
-    color-mix(in srgb, var(--accent-3) 28%, transparent)
-  );
-}
-
-.rail-chain-inbound .rail-stop::before {
-  background: var(--accent-2);
-  box-shadow: 0 0 0 8px rgba(89, 184, 255, 0.08);
-}
-
-.rail-chain-inbound .rail-stop:not(:last-child)::after {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--accent-2) 34%, transparent),
-    color-mix(in srgb, var(--accent) 28%, transparent)
-  );
-}
-
 pre {
   margin: 0;
   padding: 0.2rem 0 0.2rem 1.1rem;
@@ -343,121 +215,8 @@ pre {
   border-left: 1px solid var(--line);
   color: color-mix(in srgb, var(--ink) 84%, var(--accent-2));
   background: transparent;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--font-code);
   font-size: 0.86rem;
-}
-
-.signal-details {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-}
-
-.detail-intro h2 {
-  margin: 0.65rem 0;
-}
-
-.detail-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
-}
-
-.detail-item {
-  padding-left: 1rem;
-  border-left: 1px solid var(--line);
-}
-
-.detail-item h3 {
-  margin-bottom: 0.55rem;
-}
-
-.seo-section {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1.28fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-}
-
-.seo-copy h2 {
-  margin-top: 0.65rem;
-}
-
-.seo-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 1rem;
-}
-
-.seo-links a {
-  display: grid;
-  gap: 0.45rem;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.seo-links strong {
-  font-family: "Manrope", sans-serif;
-  font-size: 1.05rem;
-}
-
-.seo-links span {
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.seo-links a:hover strong {
-  color: var(--accent);
-}
-
-.pricing-section {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(320px, 1.28fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-}
-
-.pricing-copy h2 {
-  margin: 0.65rem 0;
-}
-
-.pricing-copy p,
-.pricing-row span {
-  color: var(--muted);
-  line-height: 1.72;
-}
-
-.pricing-note {
-  max-width: 32rem;
-  margin-top: 0.8rem;
-  font-size: 0.94rem;
-}
-
-.pricing-table {
-  display: grid;
-}
-
-.pricing-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 0.8fr) minmax(180px, 1.2fr) minmax(120px, 0.7fr);
-  gap: 1rem;
-  align-items: center;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.pricing-head {
-  padding-top: 0;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.pricing-row strong {
-  font-size: 1rem;
 }
 
 .signup-section {
@@ -480,10 +239,8 @@ pre {
 
 .signup-closed-title {
   margin: 0;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--font-code);
   font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 }
 
 .signup-closed-actions {
@@ -514,7 +271,7 @@ pre {
 .footer-company {
   flex-basis: 100%;
   color: var(--muted);
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--font-code);
   font-size: 0.72rem;
 }
 
@@ -527,17 +284,14 @@ pre {
   padding: 2rem 0;
 }
 
-.legal-home {
-  text-decoration: none;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
-
 .legal-shell h1 {
   margin-top: 0.6rem;
   font-size: clamp(2.1rem, 5vw, 4rem);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-body);
+}
+
+.legal-shell p {
+  max-width: 66ch;
 }
 
 .legal-actions {
@@ -546,38 +300,11 @@ pre {
 
 @media (max-width: 980px) {
   .concept-bar,
-  .site-footer,
-  .signal-details,
-  .seo-section,
-  .pricing-section,
-  .signup-section {
+.site-footer,
+.signup-section {
     grid-template-columns: 1fr;
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .rail-row {
-    grid-template-columns: 1fr;
-  }
-
-  .detail-list {
-    grid-template-columns: 1fr;
-  }
-
-  .seo-links {
-    grid-template-columns: 1fr;
-  }
-
-  .pricing-row {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-
-  .detail-item {
-    padding-left: 0;
-    padding-top: 0.9rem;
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
 }
 
@@ -585,40 +312,355 @@ pre {
   .signal-main {
     padding-top: 1.8rem;
   }
+}
 
-  .rail-chain {
-    grid-template-columns: 1fr;
-    --rail-gap: 0.75rem;
-    padding-left: 1.1rem;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+a:active,
+button:active {
+  text-decoration: underline;
+}
+
+.concept-bar {
+  padding-block: 1.2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+  gap: 0.45rem 1.2rem;
+  align-items: center;
+}
+
+.site-nav a {
+  padding: 0.35rem 0;
+  border: 0;
+  font: 700 0.88rem var(--font-body);
+}
+
+.site-nav .button-primary {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
+  color: var(--button-ink);
+}
+
+.site-nav .button-primary:hover {
+  color: var(--button-ink);
+}
+
+.button {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.landing-shell,
+.landing-footer {
+  width: min(var(--canvas), calc(100% - clamp(2rem, 6vw, 5rem)));
+  margin-inline: auto;
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--layout-gap);
+  align-items: center;
+  min-height: min(810px, calc(100svh - 5rem));
+  padding-block: clamp(4rem, 10vw, 10rem) clamp(2rem, 4vw, 4rem);
+}
+
+.landing-hero h1 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(2.4rem, 5.45vw, 4.5rem);
+  letter-spacing: -0.056em;
+  font-weight: 800;
+}
+
+.landing-hero p,
+.landing-section p {
+  max-width: 42ch;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.landing-hero p {
+  margin: 1.4rem 0 1.65rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.delivery-flow {
+  margin: 0;
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 2.25rem);
+  border-top: 3px solid var(--accent);
+  background: var(--bg-2);
+}
+
+.delivery-flow figcaption {
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.delivery-flow ol {
+  padding: 0;
+  margin: 1.2rem 0 0;
+  list-style: none;
+}
+
+.delivery-flow li {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.3rem 0 1.3rem 1.1rem;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line-strong);
+}
+
+.delivery-flow li:last-child {
+  padding-bottom: 0.75rem;
+  border-left: 2px solid var(--accent);
+}
+
+.delivery-flow code,
+.landing-code code {
+  color: var(--accent-2);
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.landing-section {
+  padding-block: clamp(2rem, 6vw, 4.8rem);
+  border-top: 1px solid var(--line);
+}
+
+.flow-index,
+.landing-price {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--layout-gap);
+}
+
+.flow-links,
+.plain-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.flow-links li + li {
+  border-top: 1px solid var(--line);
+}
+
+.flow-links a {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.9rem;
+  text-decoration: none;
+}
+
+.flow-links li:first-child a {
+  padding-top: 0;
+}
+
+.flow-links strong {
+  font-size: 1.15rem;
+}
+
+.flow-links span {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.flow-links a:hover strong,
+.landing-section a:not(.button):hover {
+  color: var(--accent);
+}
+
+.landing-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.landing-evidence a,
+.landing-price .button {
+  width: fit-content;
+}
+
+.plain-links li + li {
+  margin-top: 0.55rem;
+}
+
+.landing-start p {
+  color: var(--ink);
+}
+
+.landing-start {
+  padding-inline: clamp(1rem, 5vw, 3.5rem);
+  background: var(--bg-2);
+}
+
+.landing-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--layout-gap);
+  align-items: start;
+  padding-block: 2rem;
+}
+
+.landing-footer .footer-column {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+
+.landing-footer .footer-contact {
+  display: block;
+}
+
+.landing-footer .footer-contact p {
+  margin: 0.6rem 0 0;
+}
+
+.product-intro {
+  border-top: 0;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 3vw, 3rem);
+}
+
+.landing-page h2 {
+  font-size: clamp(1.75rem, 3.25vw, 2.8rem);
+}
+
+.product-intro h1 {
+  margin-top: 0;
+  font-size: clamp(2.6rem, 6vw, 4.9rem);
+  letter-spacing: -0.055em;
+  max-width: 21ch;
+}
+
+.product-intro .hero-actions {
+  margin-top: 1.25rem;
+}
+
+.landing-code {
+  padding: clamp(1rem, 4vw, 2rem);
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-top: 3px solid var(--accent);
+  background: var(--bg-2);
+}
+
+@media (max-width: 760px) {
+  .concept-bar {
+    align-items: flex-start;
   }
 
-  .rail-stop {
-    padding-top: 0;
-    padding-left: 1rem;
+  .site-nav {
+    gap: 0.45rem 0.9rem;
   }
 
-  .rail-stop::before {
-    top: 0.2rem;
-    left: -0.05rem;
+  .landing-hero,
+  .flow-index,
+  .landing-evidence,
+  .landing-price,
+  .landing-footer {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .rail-stop:not(:last-child)::after {
-    top: 0.2rem;
-    left: 0.25rem;
-    width: 1px;
-    height: calc(100% + var(--rail-gap));
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--accent) 34%, transparent),
-      color-mix(in srgb, var(--accent-3) 28%, transparent)
-    );
+  .landing-hero {
+    min-height: 0;
+    padding-block: 3rem;
   }
 
-  .rail-chain-inbound .rail-stop:not(:last-child)::after {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--accent-2) 34%, transparent),
-      color-mix(in srgb, var(--accent) 28%, transparent)
-    );
+  .landing-hero h1 {
+    font-size: clamp(2rem, 8vw, 4.2rem);
+  }
+}
+
+.product-intro .subhead {
+  margin-bottom: 0;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.product-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  padding-bottom: 1.15rem;
+}
+
+.product-nav a {
+  color: var(--accent-2);
+}
+
+.product-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--layout-gap);
+  align-items: start;
+}
+
+.product-content {
+  min-width: 0;
+  line-height: 1.65;
+}
+
+.product-content > :first-child {
+  margin-top: 0;
+}
+
+.product-content p {
+  max-width: 52ch;
+}
+
+.product-facts {
+  margin: 0;
+}
+
+.product-facts dt {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-weight: 800;
+}
+
+.product-facts dd {
+  margin: 0.2rem 0 0.9rem;
+  color: var(--muted);
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.product-table th,
+.product-table td {
+  padding: 0.75rem 0.45rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.product-table thead th {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+@media (max-width: 760px) {
+  .product-section {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

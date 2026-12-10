@@ -18,7 +18,7 @@ for (const publicPath of paths) {
   const footer = html.match(/<footer class="site-footer[^"]*">[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer, `${filename} is missing its site footer`);
   assert.match(footer, /Flakstad Software AS/);
-  assert.match(footer, /Org\. no\. 935 382 017/);
+  assert.match(footer, /(?:Org\. no\.|Org\.nr\.) 935 382 017/i);
   assert.match(footer, /href="mailto:hello@linje\.systems">hello@linje\.systems<\/a>/);
 }
 
