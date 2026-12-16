@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#101512" />
-  <path d="M8 7v18h16M8 16h12" fill="none" stroke="#74c69d" stroke-width="4" />
+  <style>
+    @media (prefers-color-scheme: dark) {
+      g { fill: #59b9de; }
+    }
+  </style>
+  <g fill="#086f9f">
+    <rect y="15.5" width="27" height="1" />
+    <path d="M32 12.75a3.25 3.25 0 0 0 0 6.5Z" />
+  </g>
 </svg>
